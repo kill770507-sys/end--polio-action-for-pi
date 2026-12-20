@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D2140" />
+  <title>End Polio Action for Pi</title>
+  <link rel="icon" type="image/png" href="logo-1024.png" />
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <style>
+    /*
+     * Three concepts considered:
+     * 1. A Rotary-hall banner wall — deep navy cloth, gold fringe, cream lettering.
+     * 2. A volunteer's gold-seal pledge card — navy field-notebook cover holding cream pledge sheets,
+     *    with a gold foil seal that lands when you pledge.
+     * 3. A sunrise over an immunization queue — hopeful gold horizon above deep indigo.
+     * Chosen: #2 The Gold-Seal Pledge Card. It fits this request and no other: a daily promise is
+     * something you stamp and keep. Ground: deep navy #0D2140 (the notebook cover). Sheets: warm
+     * cream #FAF2E1 with navy ink #15294A. Gold #E4B356 / #C58F2A is the foil seal and the main action.
+     * Everything sits on the navy cover as cream sheets and outlined navy panels; no official logos.
+     */
+
+    :root {
+      --navy: #0d2140;
+      --navy-deep: #091730;
+      --navy-soft: #16305a;
+      --ink: #15294a;
+      --ink-strong: #11213f;
+      --cream: #faf2e1;
+      --cream-hi: #fffbf1;
+      --gold: #e4b356;
+      --gold-deep: #c58f2a;
+      --gold-ink: #2a1b02;
+      --gold-text-on-cream: #7a4e0a;
+      --seal: #a8731a;
+      --muted-cream: #566278;
+      --muted-navy: #b9c7dd;
+      --line-cream: rgba(21, 41, 74, 0.14);
+      --line-navy: rgba(250, 242, 225, 0.14);
+      --ok: #1f6a4a;
+      --ok-bg: #dff0e6;
+      --bad: #9f3a33;
+      --bad-bg: #fbe7e3;
+      --tab-h: 64px;
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--navy);
+      color: var(--cream);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(1100px 460px at 86% -140px, rgba(228, 179, 86, 0.16), transparent 62%),
+        radial-gradient(700px 420px at -140px 30%, rgba(46, 92, 160, 0.32), transparent 70%),
+        var(--navy);
+      min-height: 100vh;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* ---------- Header ---------- */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: calc(env(safe-area-inset-top) + 8px) 16px 8px;
+      background: rgba(9, 23, 48, 0.9);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-navy);
+    }
+
+    .brand-seal {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      color: var(--gold);
+    }
+
+    .site-title {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: clamp(15px, 4.3vw, 18px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+
+    .lang-btn {
+      flex: none;
+      min-height: 44px;
+      min-width: 68px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 179, 86, 0.55);
+      background: rgba(228, 179, 86, 0.08);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .lang-btn:active {
+      transform: scale(0.96);
+      background: rgba(228, 179, 86, 0.18);
+    }
+
+    .notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--navy-deep);
+      border-bottom: 1px solid var(--line-navy);
+      color: #c7d4e8;
+      font-size: 12.5px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .notice-dot {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* ---------- Layout ---------- */
+    .shell {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 16px 20px;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: panelIn 0.28s ease-out;
+    }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .sheet {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(197, 143, 42, 0.35);
+      background: linear-gradient(180deg, #fcf5e6 0%, #f7eedb 100%);
+      color: var(--ink);
+      box-shadow: 0 14px 34px rgba(3, 10, 24, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .panel {
+      padding: 20px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-navy);
+      background: linear-gradient(180deg, rgba(250, 242, 225, 0.085), rgba(250, 242, 225, 0.045));
+      color: var(--cream);
+    }
+
+    .sheet h2 {
+      margin: 0 0 10px;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--ink-strong);
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+
+    .sheet-sub {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted-cream);
+    }
+
+    .panel .sheet-sub {
+      color: var(--muted-navy);
+    }
+
+    .tiny {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted-cream);
+    }
+
+    /* ---------- Home ---------- */
+    .date-line {
+      margin: 2px 2px -4px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--muted-navy);
+    }
+
+    .fact-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fact-count {
+      flex: none;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted-cream);
+    }
+
+    .fact-text {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.64;
+      color: #16294a;
+    }
+
+    .fact-src {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 0;
+      color: var(--gold-text-on-cream);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      margin-top: 4px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(21, 41, 74, 0.3);
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.98);
+      background: rgba(21, 41, 74, 0.07);
+    }
+
+    /* Pledge sheet + gold seal */
+    .pledge-sheet {
+      background: linear-gradient(180deg, #fff9ea 0%, #f8edd4 100%);
+    }
+
+    .seal {
+      position: absolute;
+      top: 14px;
+      right: 12px;
+      width: 80px;
+      height: 80px;
+      color: var(--seal);
+      opacity: 0;
+      transform: scale(1.9) rotate(-22deg);
+      transition: transform 0.45s cubic-bezier(0.18, 1.3, 0.4, 1), opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .seal svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.5));
+    }
+
+    .seal-text {
+      font-family: "Pretendard", sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      fill: currentColor;
+    }
+
+    .pledge-sheet.is-pledged .seal {
+      opacity: 0.95;
+      transform: scale(1) rotate(-9deg);
+    }
+
+    .pledge-sheet.is-pledged .seal.land {
+      animation: stampLand 0.55s cubic-bezier(0.18, 1.3, 0.4, 1) both;
+    }
+
+    @keyframes stampLand {
+      0% { opacity: 0; transform: scale(2.2) rotate(-22deg); }
+      55% { opacity: 1; transform: scale(0.93) rotate(-9deg); }
+      100% { opacity: 0.95; transform: scale(1) rotate(-9deg); }
+    }
+
+    .pledge-sheet.is-pledged h2,
+    .pledge-sheet.is-pledged .pledge-body {
+      padding-right: 88px;
+    }
+
+    .pledge-body {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #16294a;
+    }
+
+    .pledge-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #f1c469 0%, #d79a33 100%);
+      color: var(--gold-ink);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(160, 105, 20, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+    }
+
+    .pledge-btn:active {
+      transform: translateY(1px) scale(0.992);
+    }
+
+    .pledge-btn .tick {
+      display: none;
+      flex: none;
+      width: 20px;
+      height: 20px;
+    }
+
+    .pledge-btn.done {
+      background: linear-gradient(180deg, #1d3d6e 0%, #12294c 100%);
+      color: #f8efdc;
+      border: 1px solid rgba(228, 179, 86, 0.55);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+      cursor: default;
+    }
+
+    .pledge-btn.done .tick {
+      display: inline-block;
+    }
+
+    .pledge-saved {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      color: #6a5833;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .streak-num {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1;
+    }
+
+    .streak-num .big {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .streak-num .unit {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--muted-navy);
+    }
+
+    .streak-today {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .status-dot {
+      flex: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #8fa3c0;
+    }
+
+    .status-dot.on {
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+
+    .stat-hint {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-navy);
+    }
+
+    .impact-num {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .impact-num.roll {
+      animation: rollNum 0.36s ease-out;
+    }
+
+    @keyframes rollNum {
+      0% { transform: translateY(8px); opacity: 0.35; }
+      100% { transform: none; opacity: 1; }
+    }
+
+    .impact-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--gold-ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .impact-your {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* ---------- Action ---------- */
+    .quiz-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quiz-best {
+      flex: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted-cream);
+      white-space: nowrap;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-progress {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted-cream);
+      white-space: nowrap;
+    }
+
+    .segs {
+      display: flex;
+      flex: 1;
+      gap: 5px;
+      max-width: 150px;
+    }
+
+    .seg {
+      flex: 1;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(21, 41, 74, 0.14);
+    }
+
+    .seg.done {
+      background: var(--gold-deep);
+    }
+
+    .seg.cur {
+      background: var(--gold);
+    }
+
+    .sheet .quiz-q {
+      margin: 4px 0 14px;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink-strong);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(21, 41, 74, 0.2);
+      background: var(--cream-hi);
+      color: var(--ink);
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .opt:active {
+      transform: scale(0.992);
+    }
+
+    .opt .letter {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(21, 41, 74, 0.3);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted-cream);
+    }
+
+    .opt.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #123b2a;
+    }
+
+    .opt.correct .letter {
+      border-color: var(--ok);
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .opt.wrong {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      color: #5e1f1a;
+    }
+
+    .opt.wrong .letter {
+      border-color: var(--bad);
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .opt:disabled {
+      cursor: default;
+    }
+
+    .opt.dim {
+      opacity: 0.55;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(21, 41, 74, 0.14);
+      background: rgba(21, 41, 74, 0.06);
+    }
+
+    .feedback.good {
+      background: var(--ok-bg);
+      border-color: #9ccbb4;
+    }
+
+    .feedback.bad {
+      background: var(--bad-bg);
+      border-color: #e3b2ab;
+    }
+
+    .fb-head {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-strong);
+    }
+
+    .fb-exp {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #1c2e4e;
+    }
+
+    .quiz-next {
+      margin-top: 14px;
+      min-height: 50px;
+      font-size: 16px;
+    }
+
+    .result-label {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted-cream);
+    }
+
+    .result-score {
+      margin: 4px 0 8px;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-msg {
+      margin: 0 0 8px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #1c2e4e;
+    }
+
+    .result-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 4px;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #f3e1b8;
+      border: 1px solid rgba(197, 143, 42, 0.55);
+      color: #3b2603;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .result-retry {
+      margin-top: 12px;
+    }
+
+    .seg-ctl {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+      margin: 0 0 12px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(21, 41, 74, 0.08);
+    }
+
+    .seg-btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: #44526a;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .seg-btn.on {
+      background: #12264a;
+      color: #f7eedb;
+    }
+
+    .share-box {
+      display: block;
+      width: 100%;
+      min-height: 196px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(21, 41, 74, 0.2);
+      background: var(--cream-hi);
+      color: var(--ink);
+      font-family: "Pretendard", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      resize: none;
+      outline: none;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    .share-box:focus {
+      border-color: var(--gold-deep);
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .share-link {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(21, 41, 74, 0.25);
+      background: var(--cream-hi);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .share-link:active {
+      background: rgba(21, 41, 74, 0.08);
+    }
+
+    .share-tip {
+      margin: 10px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-cream);
+    }
+
+    .linkline {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 4px;
+      color: var(--gold-text-on-cream);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .linkline.on-navy {
+      color: var(--gold);
+    }
+
+    .donate-sheet {
+      background: linear-gradient(180deg, #fdf6e4 0%, #f6eacf 100%);
+    }
+
+    .donate-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(228, 179, 86, 0.6);
+      background: linear-gradient(180deg, #1f4278 0%, #15305a 100%);
+      color: var(--cream);
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(10, 25, 50, 0.3);
+      transition: transform 0.1s;
+    }
+
+    .donate-btn:active {
+      transform: scale(0.992);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-cream);
+    }
+
+    .toggle-row.on-navy {
+      border-top-color: var(--line-navy);
+    }
+
+    .toggle-text {
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-strong);
+    }
+
+    .on-navy .toggle-text {
+      color: var(--cream);
+    }
+
+    .toggle-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--muted-cream);
+    }
+
+    .on-navy .toggle-sub {
+      color: var(--muted-navy);
+    }
+
+    .switch {
+      position: relative;
+      flex: none;
+      width: 60px;
+      height: 44px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .switch::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: 7px;
+      bottom: 7px;
+      border-radius: 999px;
+      background: rgba(21, 41, 74, 0.24);
+      transition: background 0.2s;
+    }
+
+    .switch .knob {
+      position: absolute;
+      top: 10px;
+      left: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s;
+    }
+
+    .switch[aria-checked="true"]::before {
+      background: var(--gold-deep);
+    }
+
+    .switch[aria-checked="true"] .knob {
+      transform: translateX(20px);
+    }
+
+    .on-navy .switch::before {
+      background: rgba(250, 242, 225, 0.28);
+    }
+
+    .on-navy .switch .knob {
+      background: var(--cream);
+    }
+
+    .on-navy .switch[aria-checked="true"]::before {
+      background: var(--gold);
+    }
+
+    /* ---------- Stories ---------- */
+    .story-role {
+      margin: 0 0 2px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-text-on-cream);
+    }
+
+    .story-name {
+      margin: 0;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink-strong);
+    }
+
+    .story-club {
+      margin: 4px 0 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted-cream);
+    }
+
+    .story-body p {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: #1c2e4e;
+    }
+
+    .story-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote {
+      margin: 16px 0 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: #12264a;
+      color: #f7eedb;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 10px;
+      font-family: "Pretendard", sans-serif;
+      font-size: 12.5px;
+      font-style: normal;
+      font-weight: 600;
+      color: #d8b46a;
+    }
+
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 6px 0 10px;
+    }
+
+    .post {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line-navy);
+      background: rgba(250, 242, 225, 0.06);
+      color: var(--cream);
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .post:active {
+      background: rgba(250, 242, 225, 0.13);
+    }
+
+    .post-title {
+      display: block;
+      margin: 0 0 4px;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #fbf4e5;
+    }
+
+    .post-desc {
+      display: block;
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-navy);
+    }
+
+    .post-meta {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* ---------- Badges ---------- */
+    .badge-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge-count {
+      flex: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-height: 158px;
+      padding: 16px 12px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--line-navy);
+      background: rgba(250, 242, 225, 0.04);
+      color: var(--muted-navy);
+      text-align: center;
+    }
+
+    .badge.earned {
+      border: 1px solid rgba(197, 143, 42, 0.55);
+      background: linear-gradient(180deg, #fcf6e7 0%, #f4e7cc 100%);
+      color: var(--ink);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .badge-icon {
+      width: 54px;
+      height: 54px;
+      color: #6f819d;
+    }
+
+    .badge.earned .badge-icon {
+      color: var(--gold-deep);
+    }
+
+    .badge-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .badge-name {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: inherit;
+    }
+
+    .badge.earned .badge-name {
+      color: var(--ink-strong);
+    }
+
+    .badge-desc {
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .badge-state {
+      margin-top: auto;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #93a7c5;
+    }
+
+    .badge.earned .badge-state {
+      color: var(--ok);
+    }
+
+    .code-block {
+      margin: 0 0 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(228, 179, 86, 0.25);
+      background: #0e2240;
+      color: #f3e8d2;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .btn-outline-dark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(21, 41, 74, 0.35);
+      background: var(--cream-hi);
+      color: var(--ink-strong);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-outline-dark:active {
+      transform: scale(0.99);
+      background: rgba(21, 41, 74, 0.08);
+    }
+
+    .divider {
+      height: 1px;
+      margin: 18px 0 16px;
+      border: none;
+      background: var(--line-cream);
+    }
+
+    .sheet h3 {
+      margin: 0 0 6px;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-strong);
+    }
+
+    .demo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(21, 41, 74, 0.12);
+      background: rgba(21, 41, 74, 0.06);
+    }
+
+    .demo-id {
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-strong);
+    }
+
+    .sdk-status {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted-cream);
+    }
+
+    .connect-status {
+      margin: 8px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ok);
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4px 20px calc(var(--tab-h) + env(safe-area-inset-bottom) + 40px);
+      color: #a9b9d2;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .footer p {
+      margin: 0 0 10px;
+    }
+
+    .footer a {
+      display: inline-block;
+      padding: 10px 0;
+      color: var(--gold);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+    }
+
+    /* ---------- Tab bar ---------- */
+    .tabbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      background: rgba(9, 23, 48, 0.95);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line-navy);
+    }
+
+    .tab-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 56px;
+      padding: 6px 4px;
+      border: none;
+      border-radius: 14px;
+      background: transparent;
+      color: #93a7c5;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+    }
+
+    .tab-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .tab-btn.active {
+      color: var(--gold);
+      background: rgba(228, 179, 86, 0.13);
+    }
+
+    .tab-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 18px);
+      z-index: 60;
+      width: max-content;
+      max-width: min(88vw, 440px);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(197, 143, 42, 0.6);
+      background: #fbf4e5;
+      color: #12264a;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ---------- Wide screens ---------- */
+    @media (min-width: 620px) {
+      .stat-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .badge-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .shell {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <svg class="brand-seal" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="5"></circle>
+      <circle cx="60" cy="60" r="43" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5"></circle>
+      <path d="M44 61 l11 11 l22 -24" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+    <h1 class="site-title">End Polio Action for Pi</h1>
+    <button class="lang-btn" id="langBtn" type="button">한국어</button>
+  </header>
+
+  <div class="notice">
+    <span class="notice-dot" aria-hidden="true"></span>
+    <span data-i18n="notice"></span>
+  </div>
+
+  <main class="shell">
+
+    <!-- ============ HOME ============ -->
+    <section class="tab-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" data-tab="home">
+      <p class="date-line" id="dateLine"></p>
+
+      <article class="sheet" id="factSheet">
+        <div class="fact-head">
+          <h2 data-i18n="factTitle"></h2>
+          <span class="fact-count" id="factCount">1 / 4</span>
+        </div>
+        <p class="fact-text" id="factText"></p>
+        <a class="fact-src" id="factSrc" href="https://www.rotary.org/en/end-polio" target="_blank" rel="noopener noreferrer"></a>
+        <div>
+          <button class="btn-ghost" id="factNext" type="button"><span data-i18n="factNext"></span></button>
+        </div>
+      </article>
+
+      <article class="sheet pledge-sheet" id="pledgeSheet">
+        <div class="seal" id="seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+              <path id="sealArc" d="M 60,60 m -43,0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0"></path>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+            <text class="seal-text"><textPath href="#sealArc" xlink:href="#sealArc" startOffset="0">END POLIO · ACTION FOR PI ·</textPath></text>
+            <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 2.5"></circle>
+            <path d="M47 61 l9 9 l18 -20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <h2 data-i18n="pledgeTitle"></h2>
+        <p class="pledge-body" data-i18n="pledgeBody"></p>
+        <button class="pledge-btn" id="pledgeBtn" type="button">
+          <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"></path></svg>
+          <span id="pledgeBtnLabel" data-i18n="pledgeBtn"></span>
+        </button>
+        <p class="pledge-saved" id="pledgeSaved" data-i18n="pledgeSaved" hidden></p>
+      </article>
+
+      <div class="stat-grid">
+        <article class="panel" id="streakCard">
+          <h2 data-i18n="streakTitle"></h2>
+          <div class="streak-num">
+            <span class="big" id="streakNum">0</span>
+            <span class="unit" id="streakUnit"></span>
+          </div>
+          <p class="streak-today">
+            <span class="status-dot" id="streakDot" aria-hidden="true"></span>
+            <span id="streakToday"></span>
+          </p>
+          <p class="stat-hint" id="streakHint"></p>
+          <p class="stat-hint" id="streakRestart" data-i18n="streakRestart" hidden></p>
+        </article>
+
+        <article class="panel" id="impactCard">
+          <h2 data-i18n="impactTitle"></h2>
+          <div class="impact-num" id="impactNum">12,480</div>
+          <div><span class="impact-tag" data-i18n="impactTag"></span></div>
+          <p class="impact-your" id="impactYour" data-i18n="impactYour" hidden></p>
+          <p class="stat-hint" data-i18n="impactCaption"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ACTION ============ -->
+    <section class="tab-panel" id="panel-action" role="tabpanel" aria-labelledby="tab-action" data-tab="action" hidden>
+
+      <article class="sheet" id="quizSheet">
+        <div class="quiz-top">
+          <h2 data-i18n="quizTitle"></h2>
+          <span class="quiz-best" id="quizBest"></span>
+        </div>
+        <p class="sheet-sub" data-i18n="quizSub"></p>
+
+        <div id="quizPlay">
+          <div class="quiz-meta">
+            <span class="quiz-progress" id="quizProgress"></span>
+            <div class="segs" id="quizSegs" aria-hidden="true">
+              <span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
+            </div>
+          </div>
+          <h3 class="quiz-q" id="quizQ"></h3>
+          <div class="options" id="quizOpts"></div>
+          <div class="feedback" id="quizFeedback" aria-live="polite" hidden>
+            <p class="fb-head" id="fbHead"></p>
+            <p class="fb-exp" id="fbExp"></p>
+          </div>
+          <button class="pledge-btn quiz-next" id="quizNext" type="button" hidden>
+            <span id="quizNextLabel"></span>
+          </button>
+        </div>
+
+        <div id="quizResult" hidden>
+          <p class="result-label" data-i18n="quizScoreLabel"></p>
+          <div class="result-score" id="quizScore"></div>
+          <p class="result-msg" id="quizMsg"></p>
+          <p class="result-msg" id="quizBestNote"></p>
+          <div class="result-badges" id="quizBadgeRow"></div>
+          <button class="btn-ghost result-retry" id="quizRetry" type="button"><span data-i18n="quizRetry"></span></button>
+        </div>
+      </article>
+
+      <article class="sheet" id="shareSheet">
+        <h2 data-i18n="shareTitle"></h2>
+        <p class="sheet-sub" data-i18n="shareSub"></p>
+        <div class="seg-ctl" role="group" aria-label="Share text style">
+          <button class="seg-btn on" id="stylePost" type="button" aria-pressed="true"><span data-i18n="sharePost"></span></button>
+          <button class="seg-btn" id="styleMsg" type="button" aria-pressed="false"><span data-i18n="shareMsg"></span></button>
+        </div>
+        <textarea class="share-box" id="shareText" readonly rows="9" spellcheck="false"></textarea>
+        <div class="share-actions" id="shareActions">
+          <a class="share-link" id="shareXEn" href="https://twitter.com/intent/tweet?text=Every%20child%20deserves%20a%20world%20without%20polio.%20In%20December%202026%2C%20Pakistan%20vaccinated%20more%20than%2043.9%20million%20children%20under%20five%20in%20just%20the%20first%20six%20days%20of%20its%20final%20national%20drive%20of%20the%20year.%20Read%20the%20story%20and%20learn%20how%20to%20help%20safely%3A%20https%3A%2F%2Fpiforendpolio.blogspot.com%2F%20%E2%80%94%20Donate%20only%20at%20Rotary%27s%20official%20page%3A%20https%3A%2F%2Fwww.rotary.org%2Fen%2Fdonate%20%23EndPolioNow%20%23Rotary%20%23PolioPlus%20%28Unofficial%20community%20awareness%20campaign%3B%20not%20affiliated%20with%20Rotary%20International%20or%20Pi%20Network.%29" target="_blank" rel="noopener noreferrer">Share on X</a>
+          <a class="share-link" id="shareFbEn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpiforendpolio.blogspot.com%2F&amp;quote=Every%20child%20deserves%20a%20world%20without%20polio.%20In%20December%202026%2C%20Pakistan%20vaccinated%20more%20than%2043.9%20million%20children%20under%20five%20in%20just%20the%20first%20six%20days%20of%20its%20final%20national%20drive%20of%20the%20year.%20Read%20the%20story%20and%20learn%20how%20to%20help%20safely%3A%20https%3A%2F%2Fpiforendpolio.blogspot.com%2F%20%E2%80%94%20Donate%20only%20at%20Rotary%27s%20official%20page%3A%20https%3A%2F%2Fwww.rotary.org%2Fen%2Fdonate%20%23EndPolioNow%20%23Rotary%20%23PolioPlus%20%28Unofficial%20community%20awareness%20campaign%3B%20not%20affiliated%20with%20Rotary%20International%20or%20Pi%20Network.%29" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+          <a class="share-link" id="shareXKo" href="https://twitter.com/intent/tweet?text=%EB%AA%A8%EB%93%A0%20%EC%95%84%EC%9D%B4%EC%97%90%EA%B2%8C%20%EC%86%8C%EC%95%84%EB%A7%88%EB%B9%84%20%EC%97%86%EB%8A%94%20%EC%84%B8%EC%83%81%EC%9D%84.%202026%EB%85%84%2012%EC%9B%94%2C%20%ED%8C%8C%ED%82%A4%EC%8A%A4%ED%83%84%EC%9D%80%20%ED%95%9C%20%ED%95%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%A0%84%EA%B5%AD%20%EC%A0%91%EC%A2%85%20%EC%BA%A0%ED%8E%98%EC%9D%B8%20%EC%B2%AB%206%EC%9D%BC%20%EB%A7%8C%EC%97%90%205%EC%84%B8%20%EB%AF%B8%EB%A7%8C%20%EC%96%B4%EB%A6%B0%EC%9D%B4%204%2C390%EB%A7%8C%20%EB%AA%85%20%EC%9D%B4%EC%83%81%EC%97%90%EA%B2%8C%20%EC%86%8C%EC%95%84%EB%A7%88%EB%B9%84%20%EB%B0%B1%EC%8B%A0%EC%9D%84%20%EC%A0%91%EC%A2%85%ED%96%88%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%EC%9D%B4%EC%95%BC%EA%B8%B0%EC%99%80%20%EC%95%88%EC%A0%84%ED%95%9C%20%EC%B0%B8%EC%97%AC%20%EB%B0%A9%EB%B2%95%20%EB%B3%B4%EA%B8%B0%3A%20https%3A%2F%2Fpiforendpolio.blogspot.com%2F%20%E2%80%94%20%EA%B8%B0%EB%B6%80%EB%8A%94%20%EB%A1%9C%ED%83%80%EB%A6%AC%20%EA%B3%B5%EC%8B%9D%20%ED%8E%98%EC%9D%B4%EC%A7%80%EC%97%90%EC%84%9C%EB%A7%8C%3A%20https%3A%2F%2Fwww.rotary.org%2Fen%2Fdonate%20%23EndPolioNow%20%23%EC%86%8C%EC%95%84%EB%A7%88%EB%B9%84%ED%87%B4%EC%B9%98%20%23%EB%A1%9C%ED%83%80%EB%A6%AC%20%23PolioPlus%20%28%EB%A1%9C%ED%83%80%EB%A6%AC%20%EC%9D%B8%ED%84%B0%EB%82%B4%EC%85%94%EB%84%90%C2%B7Pi%20Network%EC%99%80%20%EB%AC%B4%EA%B4%80%ED%95%9C%20%EB%B9%84%EA%B3%B5%EC%8B%9D%20%EB%AF%BC%EA%B0%84%20%EC%9D%B8%EC%8B%9D%20%EC%BA%A0%ED%8E%98%EC%9D%B8%EC%9E%85%EB%8B%88%EB%8B%A4.%29" target="_blank" rel="noopener noreferrer">X에 공유</a>
+          <a class="share-link" id="shareFbKo" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpiforendpolio.blogspot.com%2F&amp;quote=%EB%AA%A8%EB%93%A0%20%EC%95%84%EC%9D%B4%EC%97%90%EA%B2%8C%20%EC%86%8C%EC%95%84%EB%A7%88%EB%B9%84%20%EC%97%86%EB%8A%94%20%EC%84%B8%EC%83%81%EC%9D%84.%202026%EB%85%84%2012%EC%9B%94%2C%20%ED%8C%8C%ED%82%A4%EC%8A%A4%ED%83%84%EC%9D%80%20%ED%95%9C%20%ED%95%B4%20%EB%A7%88%EC%A7%80%EB%A7%89%20%EC%A0%84%EA%B5%AD%20%EC%A0%91%EC%A2%85%20%EC%BA%A0%ED%8E%98%EC%9D%B8%20%EC%B2%AB%206%EC%9D%BC%20%EB%A7%8C%EC%97%90%205%EC%84%B8%20%EB%AF%B8%EB%A7%8C%20%EC%96%B4%EB%A6%B0%EC%9D%B4%204%2C390%EB%A7%8C%20%EB%AA%85%20%EC%9D%B4%EC%83%81%EC%97%90%EA%B2%8C%20%EC%86%8C%EC%95%84%EB%A7%88%EB%B9%84%20%EB%B0%B1%EC%8B%A0%EC%9D%84%20%EC%A0%91%EC%A2%85%ED%96%88%EC%8A%B5%EB%8B%88%EB%8B%A4.%20%EC%9D%B4%EC%95%BC%EA%B8%B0%EC%99%80%20%EC%95%88%EC%A0%84%ED%95%9C%20%EC%B0%B8%EC%97%AC%20%EB%B0%A9%EB%B2%95%20%EB%B3%B4%EA%B8%B0%3A%20https%3A%2F%2Fpiforendpolio.blogspot.com%2F%20%E2%80%94%20%EA%B8%B0%EB%B6%80%EB%8A%94%20%EB%A1%9C%ED%83%80%EB%A6%AC%20%EA%B3%B5%EC%8B%9D%20%ED%8E%98%EC%9D%B4%EC%A7%80%EC%97%90%EC%84%9C%EB%A7%8C%3A%20https%3A%2F%2Fwww.rotary.org%2Fen%2Fdonate%20%23EndPolioNow%20%23%EC%86%8C%EC%95%84%EB%A7%88%EB%B9%84%ED%87%B4%EC%B9%98%20%23%EB%A1%9C%ED%83%80%EB%A6%AC%20%23PolioPlus%20%28%EB%A1%9C%ED%83%80%EB%A6%AC%20%EC%9D%B8%ED%84%B0%EB%82%B4%EC%85%94%EB%84%90%C2%B7Pi%20Network%EC%99%80%20%EB%AC%B4%EA%B4%80%ED%95%9C%20%EB%B9%84%EA%B3%B5%EC%8B%9D%20%EB%AF%BC%EA%B0%84%20%EC%9D%B8%EC%8B%9D%20%EC%BA%A0%ED%8E%98%EC%9D%B8%EC%9E%85%EB%8B%88%EB%8B%A4.%29" target="_blank" rel="noopener noreferrer">페이스북에 공유</a>
+        </div>
+        <p class="share-tip" id="shareMsgTip" data-i18n="shareMsgTip" hidden></p>
+        <a class="linkline" id="shareBlogLink" href="https://piforendpolio.blogspot.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="shareBlog"></span></a>
+      </article>
+
+      <article class="sheet donate-sheet" id="donateSheet">
+        <h2 data-i18n="donateTitle"></h2>
+        <p class="sheet-sub" data-i18n="donateBody"></p>
+        <a class="donate-btn" id="donateBtn" href="https://www.rotary.org/en/donate" target="_blank" rel="noopener noreferrer"><span data-i18n="donateBtn"></span></a>
+        <p class="tiny" data-i18n="donateNote"></p>
+        <div class="toggle-row">
+          <div class="toggle-text">
+            <span data-i18n="donorToggle"></span>
+          </div>
+          <button class="switch" id="donorToggle" type="button" role="switch" aria-checked="false" aria-label="I supported via Official Rotary"><span class="knob"></span></button>
+        </div>
+        <p class="tiny" data-i18n="donorCaption"></p>
+      </article>
+    </section>
+
+    <!-- ============ STORIES ============ -->
+    <section class="tab-panel" id="panel-stories" role="tabpanel" aria-labelledby="tab-stories" data-tab="stories" hidden>
+
+      <article class="sheet founder-sheet">
+        <h2 data-i18n="storyTitle"></h2>
+        <p class="story-role" data-i18n="storyRole"></p>
+        <p class="story-name">Moran Sejin Hwang (Jessica)</p>
+        <p class="story-club" data-i18n="storyClub"></p>
+        <div class="story-body" id="storyBody"></div>
+        <blockquote class="quote" id="storyQuote"></blockquote>
+      </article>
+
+      <article class="panel blog-panel">
+        <h2 data-i18n="blogTitle"></h2>
+        <p class="sheet-sub" data-i18n="blogSub"></p>
+        <div class="post-list" id="postList"></div>
+        <a class="linkline on-navy" href="https://piforendpolio.blogspot.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="blogVisit"></span></a>
+      </article>
+    </section>
+
+    <!-- ============ MY BADGE ============ -->
+    <section class="tab-panel" id="panel-badge" role="tabpanel" aria-labelledby="tab-badge" data-tab="badge" hidden>
+
+      <article class="panel" id="badgePanel">
+        <div class="badge-head">
+          <h2 data-i18n="badgeTitle"></h2>
+          <span class="badge-count" id="badgeCount"></span>
+        </div>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </article>
+
+      <article class="sheet" id="pioneerSheet">
+        <h2 data-i18n="connectTitle"></h2>
+        <p class="sheet-sub" data-i18n="connectSub"></p>
+        <pre class="code-block">// Pi Browser: the SDK is loaded in &lt;head&gt;
+&lt;script src="https://sdk.minepi.com/pi-sdk.js"&gt;&lt;/script&gt;
+
+// Sign in a pioneer (scope: username only — no payments)
+const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
+// → POST accessToken to /api/verify-pi, which checks GET /v2/me
+//   on the Pi Platform API. Progress stays on this device.</pre>
+        <p class="sdk-status" id="sdkStatus"></p>
+        <button class="btn-outline-dark" id="piConnectBtn" type="button"><span data-i18n="connectBtn"></span></button>
+        <p class="connect-status" id="connectStatus" aria-live="polite"></p>
+
+        <hr class="divider" />
+
+        <h3 data-i18n="demoTitle"></h3>
+        <p class="sheet-sub" data-i18n="demoSub"></p>
+        <div class="demo-row" id="demoRow">
+          <span class="demo-id" id="demoIdentity"></span>
+          <button class="switch" id="demoToggle" type="button" role="switch" aria-checked="false" aria-label="Demo Pioneer Sign-In"><span class="knob"></span></button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="disclaimer"></p>
+    <p class="footer-links">
+      <a href="https://piforendpolio.blogspot.com/" target="_blank" rel="noopener noreferrer">piforendpolio.blogspot.com</a>
+      <a href="https://www.rotary.org/en/donate" target="_blank" rel="noopener noreferrer">rotary.org/en/donate</a>
+      <a href="privacy.html" data-i18n="privacyLink">Privacy Policy</a>
+    </p>
+  </footer>
+
+  <nav class="tabbar">
+    <div class="tab-inner" role="tablist" aria-label="End Polio Action for Pi sections">
+      <button class="tab-btn active" id="tab-home" type="button" role="tab" data-tab="home" aria-selected="true" aria-controls="panel-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.6 2.6L16 9.6"></path></svg>
+        <span data-i18n="tabToday"></span>
+      </button>
+      <button class="tab-btn" id="tab-action" type="button" role="tab" data-tab="action" aria-selected="false" aria-controls="panel-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4H4z"></path><path d="M17.5 9.2a4 4 0 0 1 0 5.6"></path><path d="M7.6 14.2l1.5 4.3"></path></svg>
+        <span data-i18n="tabAction"></span>
+      </button>
+      <button class="tab-btn" id="tab-stories" type="button" role="tab" data-tab="stories" aria-selected="false" aria-controls="panel-stories">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.2 5 7.6 4.6 4 5v12.5c3.6-.4 6.2 0 8 1.5 1.8-1.5 4.4-1.9 8-1.5V5c-3.6-.4-6.2 0-8 1.5z"></path><path d="M12 6.5V19"></path></svg>
+        <span data-i18n="tabStories"></span>
+      </button>
+      <button class="tab-btn" id="tab-badge" type="button" role="tab" data-tab="badge" aria-selected="false" aria-controls="panel-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.4L7.5 20l4.5-2.5L16.5 20 15 13.4"></path></svg>
+        <span data-i18n="tabBadge"></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------------- storage ---------------- */
+      var K = {
+        lang: "ep_lang",
+        streak: "ep_streak",
+        date: "ep_pledged_date",
+        quiz: "ep_quiz_best",
+        badges: "ep_badges",
+        donor: "ep_donor_self",
+        pioneer: "ep_demo_pioneer"
+      };
+
+      function lsGet(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return null; }
+      }
+      function lsSet(k, v) {
+        try { window.localStorage.setItem(k, v); } catch (e) { /* view-only link etc. */ }
+      }
+      function ssGet(k) {
+        try { return window.sessionStorage.getItem(k); } catch (e) { return null; }
+      }
+      function ssSet(k, v) {
+        try { window.sessionStorage.setItem(k, v); } catch (e) { /* ignore */ }
+      }
+
+      /* ---------------- data ---------------- */
+      var FACTS = [
+        {
+          en: "In its final nationwide campaign of 2026 (Dec 12–18), Pakistan vaccinated more than 43.9 million children under five in the first six days — across 167 districts, with more than 400,000 frontline workers.",
+          ko: "2026년 마지막 전국 접종 캠페인(12월 12~18일)에서 파키스탄은 첫 6일 만에 167개 지역에서 5세 미만 어린이 4,390만 명 이상에게 백신을 접종했습니다. 현장 요원은 40만 명 이상이 투입됐습니다.",
+          srcEn: "NEOC via Arab News Pakistan · Dec 18, 2026",
+          srcKo: "파키스탄 국가비상운영센터(NEOC) 발표 · Arab News Pakistan, 2026.12.18",
+          url: "https://www.arabnews.pk/pakistan/pakistan-vaccinates-over-439-million-children-in-final-nationwide-polio-drive-of-2026-3010365"
+        },
+        {
+          en: "Wild polio remains endemic in just two countries — Pakistan and Afghanistan. Pakistan recorded 12 wild poliovirus cases in 2026, down from 31 in 2025.",
+          ko: "야생 소아마비가 풍토병으로 남은 나라는 파키스탄과 아프가니스탄 두 곳뿐입니다. 파키스탄의 야생 폴리오 확진자는 2026년 12명으로, 2025년 31명에서 크게 줄었습니다.",
+          srcEn: "NEOC via Arab News Pakistan · Dec 18, 2026",
+          srcKo: "파키스탄 국가비상운영센터(NEOC) 발표 · Arab News Pakistan, 2026.12.18",
+          url: "https://www.arabnews.pk/pakistan/pakistan-vaccinates-over-439-million-children-in-final-nationwide-polio-drive-of-2026-3010365"
+        },
+        {
+          en: "In February 2026, WHO prequalified an additional nOPV2 vaccine product — a newer oral polio vaccine type 2 designed to be more genetically stable and to lower the risk of vaccine-derived outbreaks.",
+          ko: "WHO는 2026년 2월, 유전자 변이 위험을 낮춘 개량 경구용 소아마비 백신(nOPV2) 추가 제품을 사전적격심사(Prequalification) 승인했습니다.",
+          srcEn: "WHO via DD News · Feb 13, 2026",
+          srcKo: "WHO 발표 · DD News, 2026.02.13",
+          url: "https://ddnews.gov.in/en/who-prequalifies-new-polio-vaccine-to-boost-global-outbreak-response/"
+        },
+        {
+          en: "Rotary launched PolioPlus in 1985 and has been the largest private-sector contributor to the Global Polio Eradication Initiative. Since 1988, wild polio cases worldwide have fallen by more than 99%.",
+          ko: "로타리는 1985년 폴리오플러스를 시작으로 세계 소아마비 퇴치 이니셔티브의 가장 큰 민간 후원자가 되었습니다. 1988년 이후 전 세계 야생 폴리오 발병은 99% 이상 줄었습니다.",
+          srcEn: "Rotary International · End Polio Now",
+          srcKo: "국제로타리 · End Polio Now",
+          url: "https://www.rotary.org/en/end-polio"
+        }
+      ];
+
+      var QUIZ = [
+        {
+          q: { en: "Which two countries still have endemic wild polio?", ko: "야생 소아마비가 여전히 풍토병으로 남은 두 나라는 어디일까요?" },
+          opts: {
+            en: ["Pakistan and Afghanistan", "India and Nigeria", "Pakistan and Egypt", "Afghanistan and Syria"],
+            ko: ["파키스탄과 아프가니스탄", "인도와 나이지리아", "파키스탄과 이집트", "아프가니스탄과 시리아"]
+          },
+          a: 0,
+          exp: {
+            en: "Wild poliovirus transmission has never been interrupted in these two neighbouring countries. Every other country has stopped it.",
+            ko: "국경을 맞댄 이 두 나라에서만 야생 소아마비 바이러스 전파가 끊기지 않았습니다. 다른 모든 나라는 전파를 멈췄습니다."
+          }
+        },
+        {
+          q: { en: "In Pakistan's December 2026 campaign, how many children under five were vaccinated in the first six days?", ko: "2026년 12월 파키스탄 캠페인에서 첫 6일 동안 백신을 접종한 5세 미만 어린이는 몇 명일까요?" },
+          opts: {
+            en: ["4.39 million", "43.9 million", "439,000", "143 million"],
+            ko: ["439만 명", "4,390만 명", "43만 9천 명", "1억 4,300만 명"]
+          },
+          a: 1,
+          exp: {
+            en: "More than 43.9 million children under five were vaccinated across 167 districts by over 400,000 frontline workers (NEOC, December 2026).",
+            ko: "2026년 12월, 파키스탄 전국 167개 지역에서 현장 요원 40만 명 이상이 5세 미만 어린이 4,390만 명 이상에게 백신을 접종했습니다(NEOC)."
+          }
+        },
+        {
+          q: { en: "Through this campaign, what is the only way to donate?", ko: "이 캠페인에서 기부할 수 있는 유일한 방법은 무엇일까요?" },
+          opts: {
+            en: ["Send Pi to the campaign wallet", "Buy Pi to support the cause", "Give at rotary.org/en/donate", "Share your wallet seed phrase"],
+            ko: ["캠페인 지갑으로 Pi를 보낸다", "응원의 뜻으로 Pi를 산다", "rotary.org/en/donate에서 기부한다", "지갑 시드 문구를 공유한다"]
+          },
+          a: 2,
+          exp: {
+            en: "This app never collects Pi or money. Gifts go only to Rotary's official page, and no one should ever ask for your wallet or seed phrase.",
+            ko: "이 앱은 Pi나 돈을 결코 모으지 않습니다. 기부는 로타리 공식 페이지에서만 받으며, 누구도 지갑 주소나 시드 문구를 요구해서는 안 됩니다."
+          }
+        },
+        {
+          q: { en: "What is nOPV2?", ko: "nOPV2는 무엇일까요?" },
+          opts: {
+            en: ["A newer oral polio vaccine type 2, designed to be more genetically stable", "A phone app that tracks vaccinations", "A Rotary district grant program", "A social media hashtag for polio awareness"],
+            ko: ["유전적으로 더 안정하도록 만든 새로운 2형 경구용 소아마비 백신", "예방접종을 기록하는 스마트폰 앱", "로타리 지구 보조금 프로그램", "소아마비 인식 운동 해시태그"]
+          },
+          a: 0,
+          exp: {
+            en: "nOPV2 is a novel oral vaccine for type 2 poliovirus that lowers the risk of vaccine-derived outbreaks. WHO prequalified an additional product in February 2026.",
+            ko: "nOPV2는 유전자 변이로 인한 발병 위험을 낮춘 2형 소아마비 경구용 백신입니다. WHO는 2026년 2월 추가 제품을 사전적격심사 승인했습니다."
+          }
+        }
+      ];
+
+      var SHARE = {
+        en: {
+          post: "Every child deserves a world without polio.\nIn December 2026, Pakistan vaccinated more than 43.9 million children under five in just the first six days of its final national drive of the year.\n\nRead the story and learn how to help safely:\nhttps://piforendpolio.blogspot.com/\n\nDonate only at Rotary's official page:\nhttps://www.rotary.org/en/donate\n\n#EndPolioNow #Rotary #PolioPlus\n(Unofficial community awareness campaign; not affiliated with Rotary International or Pi Network.)",
+          msg: "Hi! I'm taking part in End Polio Action for Pi — a small daily pledge to share one true fact about ending polio. One fact that stayed with me: in December 2026, Pakistan vaccinated more than 43.9 million children under five in six days. If you'd like to read more: https://piforendpolio.blogspot.com/ — and donations go only through Rotary's official page: https://www.rotary.org/en/donate"
+        },
+        ko: {
+          post: "모든 아이에게 소아마비 없는 세상을.\n2026년 12월, 파키스탄은 한 해 마지막 전국 접종 캠페인 첫 6일 만에 5세 미만 어린이 4,390만 명 이상에게 소아마비 백신을 접종했습니다.\n\n이야기와 안전한 참여 방법 보기:\nhttps://piforendpolio.blogspot.com/\n\n기부는 로타리 공식 페이지에서만:\nhttps://www.rotary.org/en/donate\n\n#EndPolioNow #소아마비퇴치 #로타리 #PolioPlus\n(로타리 인터내셔널·Pi Network와 무관한 비공식 민간 인식 캠페인입니다.)",
+          msg: "안녕하세요! 저는 'End Polio Action for Pi' 캠페인에서 매일 소아마비 퇴치에 관한 정확한 사실 한 가지를 나누며 작은 실천에 동참하고 있어요. 이번 12월 파키스탄이 첫 6일 만에 5세 미만 아이 4,390만 명 이상에게 백신을 접종했다는 소식이 인상 깊었어요. 더 보기: https://piforendpolio.blogspot.com/ — 기부는 로타리 공식 페이지(https://www.rotary.org/en/donate)에서만 안내합니다."
+        }
+      };
+
+      var STORY = {
+        en: [
+          "I have been mining Pi myself for seven years — one small, free tap each day. When SangKoo Yun (윤상구) was chosen as the first Korean President of Rotary International, I felt deeply proud. He resigned in August 2025 and passed away that September, before he could take office. Soon after, Olayinka H. Babalola — who served on Rotary's End Polio Now: Countdown to History Campaign Committee and advised the Nigeria National PolioPlus Committee — took office as 2026–27 RI President. I do not read that as a coincidence; I read it as a reason to stop postponing an idea I had carried for years.",
+          "End Polio Action for Pi is a personal, unofficial awareness project. It invites people who already spend a minute a day on a free mobile app to add one more small, everyday action: learn a true fact about polio, share it with one person, and — only if they choose — give through Rotary's official donation page.",
+          "I believe technology can be more than an investment story. It can be a way to connect people to one another. Small steps, taken together, become great hope."
+        ],
+        ko: [
+          "저는 7년째 하루 한 번 파이코인을 직접 채굴해 왔습니다. 한국인 최초로 국제로타리 회장으로 선출됐던 고 윤상구 전 이사님이 계셨기에 늘 자부심을 느꼈습니다. 그분은 2025년 8월 사임하시고 그해 9월 취임 전에 세상을 떠나셨습니다. 이어 로타리의 End Polio Now: Countdown to History 캠페인 위원회에서 일하고 나이지리아 국가 폴리오플러스 위원회를 자문해 온 Olayinka H. Babalola 회장님이 2026-27년 국제로타리 회장으로 취임하셨습니다. 저는 이를 우연이 아니라, 오래 미뤄 둔 생각을 더는 미룰 수 없다는 신호로 받아들였습니다.",
+          "End Polio Action for Pi는 개인이 운영하는 비공식 인식 캠페인입니다. 무료 모바일 앱에 매일 1분을 쓰는 사람들이 소아마비에 관한 정확한 사실 한 가지를 배우고, 한 사람에게 나누고, 원한다면 로타리 공식 기부 페이지를 통해 기부하는 작은 실천에 함께하도록 권합니다.",
+          "기술은 투자 수익만이 아니라 사람을 돕는 연결 수단이 될 수 있다고 믿습니다. 작은 참여가 모이면 큰 희망이 됩니다."
+        ]
+      };
+
+      var QUOTE = {
+        en: "Small participation, gathered together, becomes great hope. Technology can be more than an investment story — it can be a way for people to help people.",
+        ko: "작은 참여가 모이면 큰 희망이 됩니다. 기술은 투자 수익만이 아니라 사람을 돕는 연결 수단이 될 수 있습니다."
+      };
+
+      var POSTS = [
+        {
+          url: "https://piforendpolio.blogspot.com/2026/12/pakistan-final-polio-drive-2026-43-9-million-children-nopv2.html",
+          date: { en: "Dec 18, 2026", ko: "2026.12.18" },
+          title: "43.9 Million Children Vaccinated: Inside Pakistan's Final Polio Drive of 2026",
+          desc: {
+            en: "The facts behind December's nationwide campaign: 43.9 million children, 167 districts, nOPV2, and what remains.",
+            ko: "12월 전국 접종 캠페인의 사실들: 어린이 4,390만 명, 167개 지역, nOPV2, 그리고 남은 과제."
+          }
+        },
+        {
+          url: "https://piforendpolio.blogspot.com/2026/12/why-pi-rotary-for-polio-connecting.html",
+          date: { en: "Dec 16, 2026", ko: "2026.12.16" },
+          title: "Why \"A Pi & Rotary for Polio\"? Connecting Everyday Tech and Service",
+          desc: {
+            en: "Where the idea comes from: seven years of Pi mining, a Rotarian's polio promise, and a simple daily invitation.",
+            ko: "이 아이디어가 시작된 곳: 7년의 파이 채굴, 한 로타리안의 소아마비 약속, 그리고 하루 한 번의 초대."
+          }
+        },
+        {
+          url: "https://piforendpolio.blogspot.com/2026/12/why-polio-eradication-still-matters.html",
+          date: { en: "Dec 16, 2026", ko: "2026.12.16" },
+          title: "Why Polio Eradication Still Matters Today (And How Rotarians Lead the Way)",
+          desc: {
+            en: "Polio is closer to eradication than ever — and still fragile. Why the last mile matters.",
+            ko: "소아마비는 그 어느 때보다 박멸에 가깝지만 여전히 취약합니다. 마지막 구간이 중요한 이유."
+          }
+        },
+        {
+          url: "https://piforendpolio.blogspot.com/2026/12/from-mobile-taps-to-real-world-impact.html",
+          date: { en: "Dec 16, 2026", ko: "2026.12.16" },
+          title: "From Mobile Taps to Real-World Impact: How Digital Communities Can Support Good Causes",
+          desc: {
+            en: "How everyday digital actions can point toward real humanitarian impact — without hype or promises.",
+            ko: "과장이나 약속 없이, 일상적인 디지털 행동이 실제 인도적 영향으로 이어질 수 있는 방법."
+          }
+        },
+        {
+          url: "https://piforendpolio.blogspot.com/2026/12/how-to-participate-safely-official-end.html",
+          date: { en: "Dec 16, 2026", ko: "2026.12.16" },
+          title: "How to Participate Safely: Official End Polio Donation Guide & Community Rules",
+          desc: {
+            en: "The official Rotary giving page, the community's safety rules, and the red flags to avoid.",
+            ko: "로타리 공식 기부 페이지, 커뮤니티 안전 수칙, 그리고 피해야 할 위험 신호."
+          }
+        },
+        {
+          url: "https://piforendpolio.blogspot.com/2026/12/small-actions-global-hope-sharing-end.html",
+          date: { en: "Dec 16, 2026", ko: "2026.12.16" },
+          title: "Small Actions, Global Hope: Sharing the End Polio Message in 60 Seconds",
+          desc: {
+            en: "A one-minute habit that turns awareness into action — and what one shared fact can do.",
+            ko: "인식을 행동으로 바꾸는 1분 습관, 그리고 사실 한 가지를 나눌 때 일어나는 일."
+          }
+        }
+      ];
+
+      var BADGES = [
+        {
+          id: "pledge", icon: "seal-check",
+          name: { en: "First Pledge", ko: "첫 서약" },
+          desc: { en: "Take today's pledge.", ko: "오늘의 서약을 합니다." }
+        },
+        {
+          id: "streak3", icon: "flame",
+          name: { en: "Three-Day Voice", ko: "사흘의 목소리" },
+          desc: { en: "Pledge three days in a row.", ko: "3일 연속으로 서약합니다." }
+        },
+        {
+          id: "quiz3", icon: "star",
+          name: { en: "Polio 101", ko: "소아마비 기초" },
+          desc: { en: "Score 3 or more on the quiz.", ko: "퀴즈에서 3개 이상 맞힙니다." }
+        },
+        {
+          id: "quiz4", icon: "laurel",
+          name: { en: "Perfect Score", ko: "만점" },
+          desc: { en: "Answer all four quiz questions correctly.", ko: "퀴즈 4문항을 모두 맞힙니다." }
+        },
+        {
+          id: "donor", icon: "heart",
+          name: { en: "Official Supporter", ko: "공식 기부 참여" },
+          desc: { en: "Self-record a gift at rotary.org/en/donate.", ko: "rotary.org/en/donate에서 기부를 직접 기록합니다." }
+        },
+        {
+          id: "pioneer", icon: "pi",
+          name: { en: "Pi Pioneer", ko: "파이 파이오니어" },
+          desc: { en: "Connect with Pi or use Demo Pioneer Sign-In.", ko: "Pi로 연결하거나 데모 파이오니어 로그인을 합니다." }
+        }
+      ];
+
+      var I18N = {
+        en: {
+          notice: "Unofficial community awareness prototype · Not affiliated with Rotary International or Pi Network",
+          tabToday: "Today", tabAction: "Action", tabStories: "Stories", tabBadge: "My Badge",
+          factTitle: "Today's verified fact",
+          factNext: "Show another fact",
+          pledgeTitle: "Today's pledge",
+          pledgeBody: "I will share one true fact about polio with one person today.",
+          pledgeBtn: "Take Today's Pledge",
+          pledgeDone: "Pledged today",
+          pledgeSaved: "Pledge saved on this device. Come back tomorrow to keep your streak.",
+          streakTitle: "Your streak",
+          streakTodayYes: "Pledged today",
+          streakTodayNo: "Not yet today",
+          streakHintMore: "Pledge {n} more day(s) in a row to earn the Three-Day Voice badge.",
+          streakHintDone: "Three days in a row — the Three-Day Voice badge is yours.",
+          streakRestart: "A day was missed. Pledge today to start again at 1.",
+          streakUnitOne: "day", streakUnitMany: "days",
+          impactTitle: "Community pledges",
+          impactTag: "Demo data + your action",
+          impactYour: "Includes your pledge today",
+          impactCaption: "Prototype demo: 12,480 simulated pledges plus your pledge today. Not live data — the full version will count from the app backend.",
+          quizTitle: "1-Minute End Polio Quiz",
+          quizSub: "Four questions with instant feedback. Score 3 or more to earn a badge.",
+          quizBest: "Best: {b}/4",
+          quizProgress: "Question {i} of 4",
+          quizNext: "Next question",
+          quizFinish: "See my result",
+          quizCorrectHead: "Correct!",
+          quizWrongHead: "Not quite.",
+          quizScoreLabel: "You scored",
+          quizMsgGreat: "Excellent — you know the facts behind the fight.",
+          quizMsgGood: "Well done. A Polio 101 badge is on its way.",
+          quizMsgAgain: "Keep learning — try again to unlock the Polio 101 badge.",
+          quizBestNote: "Best score: {b}/4",
+          quizUnlockedChip: "Badge unlocked: {name}",
+          quizRetry: "Try again",
+          shareTitle: "Share the message",
+          shareSub: "Long-press the text to select and copy it, or use a share button.",
+          sharePost: "Social post", shareMsg: "Short message",
+          shareMsgTip: "Paste this into a chat with a friend or your club group.",
+          shareBlog: "Read all six posts on the blog →",
+          donateTitle: "Donate safely",
+          donateBody: "Gifts are accepted only through Rotary's official donation page. This app never collects Pi, money, or wallet details — and makes no promise about Pi's price or value.",
+          donateBtn: "Donate at Rotary's official page",
+          donateNote: "Opens rotary.org/en/donate in your browser.",
+          donorToggle: "I supported via Official Rotary",
+          donorCaption: "Self-recorded only — this app cannot verify donations. Switching this on adds a self-reported supporter badge; switching it off removes it.",
+          storyTitle: "Founder's story",
+          storyRole: "Founder, End Polio Action for Pi · Pi for End Polio Global",
+          storyClub: "Rotary Club of Jeju Tammora, District 3662, South Korea",
+          blogTitle: "From the blog",
+          blogSub: "Pi for End Polio Global — six published posts",
+          blogVisit: "Visit the blog · piforendpolio.blogspot.com →",
+          badgeTitle: "My badges",
+          badgeCount: "{e} of {t} earned",
+          badgeEarned: "Earned", badgeLocked: "Locked",
+          connectTitle: "Pi Browser sign-in",
+          connectSub: "Sign in with your Pi account to verify your Pioneer identity. Only your Pi username is requested; this app takes no payments.",
+          connectBtn: "Connect with Pi",
+          sdkYes: "Pi SDK: ready (Pi Browser)",
+          sdkOutside: "Pi SDK: loaded — open in Pi Browser to sign in",
+          sdkNo: "Pi SDK: not available in this browser (open in Pi Browser to sign in)",
+          connectNoSdk: "Pi Sign-in works inside Pi Browser. Outside Pi Browser you can still use every feature and use Demo Pioneer Sign-In below.",
+          connectPending: "Waiting for Pi Browser sign-in…",
+          connectVerifying: "Verifying your Pi account on the server…",
+          connectDone: "Verified as @{u}",
+          connectFailed: "Pi sign-in did not complete. You can still use Demo Pioneer Sign-In below.",
+          connectVerifyFailed: "Signed in, but the server could not verify your Pi account. Your progress stays on this device; Demo Pioneer Sign-In below still works.",
+          demoTitle: "Demo Pioneer Sign-In (for judges — no real account)",
+          demoSub: "For judges testing outside Pi Browser. No real Pi account is used; this is saved on this device only.",
+          demoOn: "Signed in as @demo_pioneer",
+          demoOff: "Not signed in",
+          disclaimer: "End Polio Action for Pi is an independent, unofficial educational and awareness prototype created by Moran Sejin Hwang (Jessica), Rotary Club of Jeju Tammora, District 3662, South Korea. It is not affiliated with, endorsed by, sponsored by, or connected to Rotary International, The Rotary Foundation, any Rotary club or district, or Pi Network / Pi Core Team, and it does not use their official logos. This app does not collect or forward donations or cryptocurrency; never send Pi, funds, a wallet address, a seed phrase, or a password to anyone claiming to represent this campaign. Donations are accepted only through Rotary's official donation page: https://www.rotary.org/en/donate. Nothing here is financial, medical, legal, or tax advice, and no claim is made about the price, value, cash-out, or future of Pi. Community counters include clearly labelled illustrative demo data.",
+          toastPledged: "Pledge stamped for today.",
+          toastBadge: "Badge unlocked: {name}",
+          toastDonorOn: "Self-reported supporter badge added.",
+          toastDonorOff: "Self-reported supporter badge removed.",
+          toastDemoOn: "Demo pioneer signed in.",
+          toastDemoOff: "Demo pioneer signed out.",
+          privacyLink: "Privacy Policy"
+        },
+        ko: {
+          notice: "비공식 민간 인식 캠페인 프로토타입 · 로타리 인터내셔널·Pi Network와 무관",
+          tabToday: "오늘", tabAction: "실천", tabStories: "이야기", tabBadge: "내 배지",
+          factTitle: "오늘의 확인된 사실",
+          factNext: "다른 사실 보기",
+          pledgeTitle: "오늘의 서약",
+          pledgeBody: "오늘 소아마비에 관한 정확한 사실 한 가지를 한 사람에게 꼭 전하겠습니다.",
+          pledgeBtn: "오늘의 서약하기",
+          pledgeDone: "오늘 서약 완료",
+          pledgeSaved: "서약이 이 기기에 저장되었습니다. 내일 다시 오면 연속 기록이 이어집니다.",
+          streakTitle: "나의 연속 기록",
+          streakTodayYes: "오늘 서약함",
+          streakTodayNo: "아직 서약 전",
+          streakHintMore: "3일 연속 서약까지 {n}일 남았습니다.",
+          streakHintDone: "3일 연속 서약을 달성했습니다. '사흘의 목소리' 배지를 받았어요.",
+          streakRestart: "하루를 건너뛰어 연속 기록이 끊겼습니다. 오늘 서약하면 1일부터 다시 시작합니다.",
+          streakUnitOne: "일", streakUnitMany: "일",
+          impactTitle: "함께한 서약",
+          impactTag: "데모 데이터 + 내 실천",
+          impactYour: "오늘 내 서약 포함",
+          impactCaption: "프로토타입 데모: 예시 서약 12,480건에 오늘 내 서약을 더했습니다. 실시간 데이터가 아니며, 정식 버전에서는 앱 백엔드에서 집계합니다.",
+          quizTitle: "1분 소아마비 퀴즈",
+          quizSub: "4문항, 바로 확인하는 해설. 3개 이상 맞히면 배지를 받습니다.",
+          quizBest: "최고 기록: {b}/4",
+          quizProgress: "4문항 중 {i}번째",
+          quizNext: "다음 문제",
+          quizFinish: "결과 보기",
+          quizCorrectHead: "정답입니다!",
+          quizWrongHead: "아쉬워요!",
+          quizScoreLabel: "내 점수",
+          quizMsgGreat: "훌륭해요. 소아마비 퇴치의 핵심 사실을 잘 알고 있네요.",
+          quizMsgGood: "잘했어요. '소아마비 기초' 배지가 주어졌습니다.",
+          quizMsgAgain: "'소아마비 기초' 배지를 받으려면 3개 이상 맞혀 보세요.",
+          quizBestNote: "최고 기록: {b}/4",
+          quizUnlockedChip: "배지 획득: {name}",
+          quizRetry: "다시 풀기",
+          shareTitle: "메시지 나누기",
+          shareSub: "아래 글을 길게 눌러 선택·복사하거나 공유 버튼을 눌러 주세요.",
+          sharePost: "SNS 게시글", shareMsg: "짧은 메시지",
+          shareMsgTip: "이 글을 복사해 친구나 클럽 단체방에 보내 보세요.",
+          shareBlog: "블로그에서 6편 모두 읽기 →",
+          donateTitle: "안전하게 기부하기",
+          donateBody: "기부는 로타리 공식 기부 페이지에서만 받습니다. 이 앱은 Pi나 돈, 지갑 정보를 결코 모으지 않으며 Pi의 가격·가치에 대해 어떤 약속도 하지 않습니다.",
+          donateBtn: "로타리 공식 페이지에서 기부하기",
+          donateNote: "브라우저에서 rotary.org/en/donate 페이지가 열립니다.",
+          donorToggle: "로타리 공식 페이지에서 기부했습니다",
+          donorCaption: "본인이 직접 기록하는 항목이며 이 앱은 기부 여부를 확인할 수 없습니다. 켜면 '공식 기부 참여' 배지가 추가되고, 끄면 사라집니다.",
+          storyTitle: "만든 사람의 이야기",
+          storyRole: "End Polio Action for Pi · Pi for End Polio Global 창립자",
+          storyClub: "국제로타리 3662지구 제주탐모라 로타리클럽",
+          blogTitle: "블로그에서",
+          blogSub: "Pi for End Polio Global — 공개된 글 6편",
+          blogVisit: "블로그 방문하기 · piforendpolio.blogspot.com →",
+          badgeTitle: "나의 배지",
+          badgeCount: "{t}개 중 {e}개 획득",
+          badgeEarned: "획득", badgeLocked: "잠김",
+          connectTitle: "Pi Browser 로그인",
+          connectSub: "Pi 계정으로 로그인해 파이오니어 신원을 확인합니다. Pi 사용자명만 요청하며, 이 앱은 결제를 받지 않습니다.",
+          connectBtn: "Pi로 연결하기",
+          sdkYes: "Pi SDK: 준비됨 (Pi Browser)",
+          sdkOutside: "Pi SDK: 로드됨 — Pi Browser에서 열면 로그인할 수 있습니다",
+          sdkNo: "Pi SDK: 이 브라우저에서는 사용할 수 없음 (Pi Browser에서 열면 로그인됩니다)",
+          connectNoSdk: "Pi 로그인은 Pi Browser 안에서 동작합니다. Pi Browser 밖에서도 모든 기능을 쓸 수 있으며, 아래 데모 파이오니어 로그인을 이용할 수 있습니다.",
+          connectPending: "Pi Browser 로그인을 기다리는 중…",
+          connectVerifying: "서버에서 Pi 계정을 확인하는 중…",
+          connectDone: "@{u}(으)로 확인되었습니다",
+          connectFailed: "Pi 로그인이 완료되지 않았습니다. 아래 데모 파이오니어 로그인을 그대로 이용할 수 있습니다.",
+          connectVerifyFailed: "로그인은 되었지만 서버에서 Pi 계정을 확인하지 못했습니다. 진행 기록은 이 기기에 남으며, 아래 데모 파이오니어 로그인은 그대로 쓸 수 있습니다.",
+          demoTitle: "데모 파이오니어 로그인 (심사위원용 — 실제 계정 아님)",
+          demoSub: "Pi Browser 밖에서 테스트하는 심사위원용입니다. 실제 Pi 계정을 사용하지 않으며 이 기기에만 저장됩니다.",
+          demoOn: "@demo_pioneer 데모 파이오니어로 로그인됨",
+          demoOff: "로그인 안 됨",
+          disclaimer: "End Polio Action for Pi는 모란 황세진(Jessica, 국제로타리 3662지구 제주탐모라 로타리클럽)이 만든 독립적·비공식 교육 및 인식 제고 프로토타입입니다. 로타리 인터내셔널, 더 로타리 재단, 어떤 로타리 클럽·지구, Pi Network / Pi Core Team과도 공식 승인·제휴·후원·연결 관계가 없으며, 공식 로고를 사용하지 않습니다. 이 앱은 기부금이나 암호화폐를 모금·전달하지 않습니다. 이 캠페인을 대표한다고 말하는 누구에게도 Pi, 돈, 지갑 주소, 시드 문구, 비밀번호를 보내지 마세요. 기부는 로타리 공식 기부 페이지(https://www.rotary.org/en/donate)에서만 받습니다. 이 앱의 어떤 내용도 재무·의학·법률·세무 자문이 아니며, Pi의 가격·가치·현금화·미래에 대해 어떤 약속도 하지 않습니다. 커뮤니티 수치에는 명시된 예시(데모) 데이터가 포함되어 있습니다.",
+          toastPledged: "오늘의 서약이 완료되었습니다.",
+          toastBadge: "배지 획득: {name}",
+          toastDonorOn: "'공식 기부 참여' 배지(자기 기록)가 추가되었습니다.",
+          toastDonorOff: "'공식 기부 참여' 배지가 해제되었습니다.",
+          toastDemoOn: "데모 파이오니어로 로그인했습니다.",
+          toastDemoOff: "데모 파이오니어 로그아웃했습니다.",
+          privacyLink: "개인정보처리방침 (English)"
+        }
+      };
+
+      /* ---------------- state ---------------- */
+      function parseBadges(raw) {
+        var ids = [];
+        try {
+          var arr = JSON.parse(raw || "[]");
+          if (Array.isArray(arr)) {
+            for (var i = 0; i < arr.length; i++) {
+              if (typeof arr[i] === "string" && BADGES.some(function (b) { return b.id === arr[i]; })) ids.push(arr[i]);
+            }
+          }
+        } catch (e) { /* corrupted value -> start empty */ }
+        return ids;
+      }
+
+      var state = {
+        lang: lsGet(K.lang) === "ko" ? "ko" : "en",
+        streak: Math.max(0, parseInt(lsGet(K.streak) || "0", 10) || 0),
+        pledgedDate: lsGet(K.date) || "",
+        quizBest: Math.max(0, Math.min(4, parseInt(lsGet(K.quiz) || "0", 10) || 0)),
+        badges: parseBadges(lsGet(K.badges)),
+        donorSelf: lsGet(K.donor) === "1",
+        demoPioneer: lsGet(K.pioneer) === "1",
+        piUser: "",
+        factIndex: 0,
+        shareStyle: "post",
+        quiz: { index: 0, selected: -1, answered: false, score: 0, finished: false }
+      };
+
+      /* ---------------- helpers ---------------- */
+      function $(id) { return document.getElementById(id); }
+      function T(key) { var v = I18N[state.lang][key]; return v == null ? key : v; }
+      function F(key, vars) {
+        var s = T(key);
+        if (vars) {
+          Object.keys(vars).forEach(function (k) { s = s.replace("{" + k + "}", String(vars[k])); });
+        }
+        return s;
+      }
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+      function dateStr(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+      function todayStr() { return dateStr(new Date()); }
+      function yesterdayStr() { var d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
+      function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+      function pledgedToday() { return state.pledgedDate === todayStr(); }
+      function currentStreak() {
+        if (state.pledgedDate === todayStr() || state.pledgedDate === yesterdayStr()) return state.streak;
+        return 0;
+      }
+      function hasBadge(id) { return state.badges.indexOf(id) !== -1; }
+      function badgeById(id) {
+        for (var i = 0; i < BADGES.length; i++) if (BADGES[i].id === id) return BADGES[i];
+        return null;
+      }
+      function addBadge(id) {
+        if (hasBadge(id)) return false;
+        state.badges.push(id);
+        lsSet(K.badges, JSON.stringify(state.badges));
+        return true;
+      }
+      function removeBadge(id) {
+        var i = state.badges.indexOf(id);
+        if (i === -1) return false;
+        state.badges.splice(i, 1);
+        lsSet(K.badges, JSON.stringify(state.badges));
+        return true;
+      }
+
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2900);
+      }
+
+      /* ---------------- language ---------------- */
+      var WD = {
+        en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        ko: ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"]
+      };
+      var MO = {
+        en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        ko: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"]
+      };
+
+      function dateLabel() {
+        var d = new Date();
+        if (state.lang === "ko") {
+          return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WD.ko[d.getDay()];
+        }
+        return WD.en[d.getDay()] + ", " + MO.en[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+      }
+
+      function applyStaticLang() {
+        document.documentElement.lang = state.lang;
+        var els = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < els.length; i++) {
+          var k = els[i].getAttribute("data-i18n");
+          var v = I18N[state.lang][k];
+          if (v != null) els[i].textContent = v;
+        }
+        var btn = $("langBtn");
+        btn.textContent = state.lang === "en" ? "한국어" : "English";
+        btn.setAttribute("aria-label", state.lang === "en" ? "Switch language to Korean" : "Switch language to English");
+        $("donorToggle").setAttribute("aria-label", T("donorToggle"));
+        $("demoToggle").setAttribute("aria-label", T("demoTitle"));
+        $("dateLine").textContent = dateLabel();
+      }
+
+      function setLang(lang) {
+        if (lang === state.lang) return;
+        state.lang = lang;
+        lsSet(K.lang, lang);
+        $("connectStatus").textContent = "";
+        applyStaticLang();
+        renderAll();
+      }
+
+      /* ---------------- HOME ---------------- */
+      function renderFact() {
+        var f = FACTS[state.factIndex % FACTS.length];
+        $("factText").textContent = f[state.lang];
+        var src = $("factSrc");
+        src.textContent = (state.lang === "ko" ? "출처: " : "Source: ") + (state.lang === "ko" ? f.srcKo : f.srcEn) + " ↗";
+        src.href = f.url;
+        $("factCount").textContent = (state.factIndex + 1) + " / " + FACTS.length;
+      }
+
+      function renderHome() {
+        var done = pledgedToday();
+        var active = currentStreak();
+
+        var sheet = $("pledgeSheet");
+        sheet.classList.toggle("is-pledged", done);
+        var pbtn = $("pledgeBtn");
+        pbtn.classList.toggle("done", done);
+        pbtn.disabled = done;
+        $("pledgeBtnLabel").textContent = done ? T("pledgeDone") : T("pledgeBtn");
+        $("pledgeSaved").hidden = !done;
+
+        $("streakNum").textContent = String(active);
+        $("streakUnit").textContent = active === 1 ? T("streakUnitOne") : T("streakUnitMany");
+        $("streakDot").classList.toggle("on", done);
+        $("streakToday").textContent = done ? T("streakTodayYes") : T("streakTodayNo");
+
+        var hint;
+        if (active >= 3) {
+          hint = T("streakHintDone");
+        } else {
+          hint = F("streakHintMore", { n: 3 - active });
+        }
+        $("streakHint").textContent = hint;
+        $("streakRestart").hidden = !(active === 0 && state.streak > 0);
+
+        $("impactNum").textContent = fmtNum(12480 + (done ? 1 : 0));
+        $("impactYour").hidden = !done;
+      }
+
+      function takePledge() {
+        if (pledgedToday()) return;
+        var next = state.pledgedDate === yesterdayStr() ? state.streak + 1 : 1;
+        state.pledgedDate = todayStr();
+        state.streak = next;
+        lsSet(K.date, state.pledgedDate);
+        lsSet(K.streak, String(next));
+
+        var newly = [];
+        if (addBadge("pledge")) newly.push("pledge");
+        if (next >= 3 && addBadge("streak3")) newly.push("streak3");
+
+        renderHome();
+        renderBadges();
+
+        var seal = $("seal");
+        seal.classList.remove("land");
+        void seal.offsetWidth;
+        seal.classList.add("land");
+
+        var num = $("impactNum");
+        num.classList.remove("roll");
+        void num.offsetWidth;
+        num.classList.add("roll");
+
+        var msg = T("toastPledged");
+        if (newly.length) {
+          var b = badgeById(newly[newly.length - 1]);
+          msg += " " + F("toastBadge", { name: b.name[state.lang] });
+        }
+        toast(msg);
+      }
+
+      /* ---------------- ACTION: QUIZ ---------------- */
+      function renderQuiz() {
+        var qz = state.quiz;
+        $("quizBest").textContent = F("quizBest", { b: state.quizBest });
+
+        if (qz.finished) {
+          $("quizPlay").hidden = true;
+          $("quizResult").hidden = false;
+          $("quizScore").textContent = qz.score + " / 4";
+          $("quizMsg").textContent = qz.score >= 4 ? T("quizMsgGreat") : (qz.score >= 3 ? T("quizMsgGood") : T("quizMsgAgain"));
+          $("quizBestNote").textContent = F("quizBestNote", { b: state.quizBest });
+
+          var row = $("quizBadgeRow");
+          row.textContent = "";
+          var earnedIdx = [];
+          if (qz.score >= 3) earnedIdx.push("quiz3");
+          if (qz.score >= 4) earnedIdx.push("quiz4");
+          earnedIdx.forEach(function (id) {
+            var b = badgeById(id);
+            var chip = document.createElement("span");
+            chip.className = "badge-chip";
+            chip.textContent = F("quizUnlockedChip", { name: b.name[state.lang] });
+            row.appendChild(chip);
+          });
+          return;
+        }
+
+        $("quizPlay").hidden = false;
+        $("quizResult").hidden = true;
+
+        var item = QUIZ[qz.index];
+        $("quizProgress").textContent = F("quizProgress", { i: qz.index + 1 });
+
+        var segs = $("quizSegs").children;
+        for (var s = 0; s < segs.length; s++) {
+          segs[s].className = "seg" + (s < qz.index ? " done" : (s === qz.index ? " cur" : ""));
+        }
+
+        $("quizQ").textContent = item.q[state.lang];
+
+        var optsWrap = $("quizOpts");
+        optsWrap.textContent = "";
+        var letters = ["A", "B", "C", "D"];
+        item.opts[state.lang].forEach(function (text, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt";
+          b.disabled = qz.answered;
+          var lt = document.createElement("span");
+          lt.className = "letter";
+          lt.setAttribute("aria-hidden", "true");
+          lt.textContent = letters[i];
+          var tx = document.createElement("span");
+          tx.textContent = text;
+          b.appendChild(lt);
+          b.appendChild(tx);
+          if (qz.answered) {
+            if (i === item.a) b.classList.add("correct");
+            else if (i === qz.selected) b.classList.add("wrong");
+            else b.classList.add("dim");
+          }
+          b.addEventListener("click", function () { selectOption(i); });
+          optsWrap.appendChild(b);
+        });
+
+        var fb = $("quizFeedback");
+        var nextBtn = $("quizNext");
+        if (qz.answered) {
+          var ok = qz.selected === item.a;
+          fb.hidden = false;
+          fb.className = "feedback " + (ok ? "good" : "bad");
+          $("fbHead").textContent = ok ? T("quizCorrectHead") : T("quizWrongHead");
+          $("fbExp").textContent = item.exp[state.lang];
+          nextBtn.hidden = false;
+          $("quizNextLabel").textContent = qz.index === QUIZ.length - 1 ? T("quizFinish") : T("quizNext");
+        } else {
+          fb.hidden = true;
+          nextBtn.hidden = true;
+        }
+      }
+
+      function selectOption(i) {
+        var qz = state.quiz;
+        if (qz.answered || qz.finished) return;
+        qz.selected = i;
+        qz.answered = true;
+        if (i === QUIZ[qz.index].a) qz.score += 1;
+        renderQuiz();
+      }
+
+      function quizNext() {
+        var qz = state.quiz;
+        if (!qz.answered || qz.finished) return;
+        if (qz.index < QUIZ.length - 1) {
+          qz.index += 1;
+          qz.selected = -1;
+          qz.answered = false;
+          renderQuiz();
+          return;
+        }
+        // Finish
+        qz.finished = true;
+        if (qz.score > state.quizBest) {
+          state.quizBest = qz.score;
+          lsSet(K.quiz, String(qz.score));
+        }
+        var newly = [];
+        if (qz.score >= 3 && addBadge("quiz3")) newly.push("quiz3");
+        if (qz.score >= 4 && addBadge("quiz4")) newly.push("quiz4");
+        renderQuiz();
+        renderBadges();
+        if (newly.length) {
+          var b = badgeById(newly[newly.length - 1]);
+          toast(F("toastBadge", { name: b.name[state.lang] }));
+        }
+      }
+
+      function quizRetry() {
+        state.quiz = { index: 0, selected: -1, answered: false, score: 0, finished: false };
+        renderQuiz();
+      }
+
+      /* ---------------- ACTION: SHARE ---------------- */
+      function renderShare() {
+        $("shareText").value = SHARE[state.lang][state.shareStyle];
+        var isPost = state.shareStyle === "post";
+        $("stylePost").classList.toggle("on", isPost);
+        $("styleMsg").classList.toggle("on", !isPost);
+        $("stylePost").setAttribute("aria-pressed", isPost ? "true" : "false");
+        $("styleMsg").setAttribute("aria-pressed", !isPost ? "true" : "false");
+
+        var en = state.lang === "en";
+        $("shareXEn").hidden = !(en && isPost);
+        $("shareFbEn").hidden = !(en && isPost);
+        $("shareXKo").hidden = !(!en && isPost);
+        $("shareFbKo").hidden = !(!en && isPost);
+        $("shareActions").hidden = !isPost;
+        $("shareMsgTip").hidden = isPost;
+      }
+
+      /* ---------------- ACTION: DONATE ---------------- */
+      function renderDonate() {
+        var tgl = $("donorToggle");
+        tgl.setAttribute("aria-checked", state.donorSelf ? "true" : "false");
+      }
+
+      function toggleDonor() {
+        state.donorSelf = !state.donorSelf;
+        lsSet(K.donor, state.donorSelf ? "1" : "0");
+        if (state.donorSelf) {
+          addBadge("donor");
+          renderDonate();
+          renderBadges();
+          toast(T("toastDonorOn"));
+        } else {
+          removeBadge("donor");
+          renderDonate();
+          renderBadges();
+          toast(T("toastDonorOff"));
+        }
+      }
+
+      /* ---------------- STORIES ---------------- */
+      function renderStories() {
+        var body = $("storyBody");
+        body.textContent = "";
+        STORY[state.lang].forEach(function (para) {
+          var p = document.createElement("p");
+          p.textContent = para;
+          body.appendChild(p);
+        });
+        var q = $("storyQuote");
+        q.textContent = "";
+        q.appendChild(document.createTextNode(QUOTE[state.lang]));
+        var cite = document.createElement("cite");
+        cite.textContent = "Moran Sejin Hwang (Jessica)";
+        q.appendChild(cite);
+
+        var list = $("postList");
+        list.textContent = "";
+        POSTS.forEach(function (post) {
+          var a = document.createElement("a");
+          a.className = "post";
+          a.href = post.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          var t = document.createElement("span");
+          t.className = "post-title";
+          t.textContent = post.title;
+          var d = document.createElement("span");
+          d.className = "post-desc";
+          d.textContent = post.desc[state.lang];
+          var m = document.createElement("span");
+          m.className = "post-meta";
+          m.textContent = post.date[state.lang] + " · " + (state.lang === "ko" ? "읽기 →" : "Read →");
+          a.appendChild(t);
+          a.appendChild(d);
+          a.appendChild(m);
+          list.appendChild(a);
+        });
+      }
+
+      /* ---------------- MY BADGE ---------------- */
+      function badgeIconSvg(kind) {
+        var ring = '<circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 3"/>';
+        var inner = "";
+        if (kind === "seal-check") inner = '<path d="M21 33 l7 7 l15 -16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>';
+        else if (kind === "flame") inner = '<path d="M32 16 c3 6 9 9 9 17 a9 9 0 0 1 -18 0 c0 -4 2 -6 4 -9 c0 4 2 5 3 4 c-1 -4 -1 -8 2 -12z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>';
+        else if (kind === "star") inner = '<path d="M32 17 l4.4 9.6 l10.4 1.2 -7.8 7 2.2 10.3 -9.2 -5.4 -9.2 5.4 2.2 -10.3 -7.8 -7 10.4 -1.2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>';
+        else if (kind === "laurel") inner = '<path d="M32 20 l3.4 7.4 l8.1 .9 -6 5.5 1.7 8 -7.2 -4.2 -7.2 4.2 1.7 -8 -6 -5.5 8.1 -.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M23 42 c2 3 5 5 9 5 c4 0 7 -2 9 -5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
+        else if (kind === "heart") inner = '<path d="M32 44 c-9 -6 -13 -11 -13 -16.6 a6.8 6.8 0 0 1 13 -3 a6.8 6.8 0 0 1 13 3 c0 5.6 -4 10.6 -13 16.6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>';
+        else if (kind === "pi") inner = '<path d="M21 24 h22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M27 24 v16 M37 24 v13 c0 2 1 3 3 3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>';
+        return '<svg viewBox="0 0 64 64" aria-hidden="true">' + ring + inner + "</svg>";
+      }
+
+      function renderBadges() {
+        var grid = $("badgeGrid");
+        grid.textContent = "";
+        var earnedCount = 0;
+        BADGES.forEach(function (b) {
+          var earned = hasBadge(b.id);
+          if (earned) earnedCount++;
+          var tile = document.createElement("div");
+          tile.className = "badge" + (earned ? " earned" : "");
+          var ic = document.createElement("div");
+          ic.className = "badge-icon";
+          ic.innerHTML = badgeIconSvg(b.icon);
+          var nm = document.createElement("div");
+          nm.className = "badge-name";
+          nm.textContent = b.name[state.lang];
+          var ds = document.createElement("div");
+          ds.className = "badge-desc";
+          ds.textContent = b.desc[state.lang];
+          var st = document.createElement("div");
+          st.className = "badge-state";
+          st.textContent = earned ? T("badgeEarned") : T("badgeLocked");
+          tile.appendChild(ic);
+          tile.appendChild(nm);
+          tile.appendChild(ds);
+          tile.appendChild(st);
+          grid.appendChild(tile);
+        });
+        $("badgeCount").textContent = F("badgeCount", { e: earnedCount, t: BADGES.length });
+
+        renderPioneer();
+      }
+
+      function sdkDetected() {
+        return !!(window.Pi && typeof window.Pi.authenticate === "function");
+      }
+
+      function inPiBrowser() {
+        return /PiBrowser/i.test(navigator.userAgent || "");
+      }
+
+      function renderPioneer() {
+        if (sdkDetected() && inPiBrowser()) {
+          $("sdkStatus").textContent = T("sdkYes");
+        } else if (sdkDetected()) {
+          $("sdkStatus").textContent = T("sdkOutside");
+        } else {
+          $("sdkStatus").textContent = T("sdkNo");
+        }
+        $("demoToggle").setAttribute("aria-checked", state.demoPioneer ? "true" : "false");
+        $("demoRow").hidden = !!state.piUser;
+        if (state.piUser) {
+          $("demoIdentity").textContent = F("connectDone", { u: state.piUser });
+        } else if (state.demoPioneer) {
+          $("demoIdentity").textContent = T("demoOn");
+        } else {
+          $("demoIdentity").textContent = T("demoOff");
+        }
+      }
+
+      function piConnect() {
+        var statusEl = $("connectStatus");
+        if (!sdkDetected() || !inPiBrowser()) {
+          statusEl.textContent = T("connectNoSdk");
+          return;
+        }
+        statusEl.textContent = T("connectPending");
+        function onIncompletePaymentFound() { /* no payments in this app */ }
+        try {
+          window.Pi.authenticate(["username"], onIncompletePaymentFound).then(function (auth) {
+            var u = (auth && auth.user && auth.user.username) ? auth.user.username : "pioneer";
+            var token = auth && auth.accessToken ? auth.accessToken : "";
+            if (!token) throw new Error("verify");
+            statusEl.textContent = T("connectVerifying");
+            // Verify the access token on the server (GET https://api.minepi.com/v2/me).
+            return fetch("/api/verify-pi", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ accessToken: token })
+            }).then(function (r) {
+              if (!r.ok) throw new Error("verify");
+              return r.json();
+            }).then(function (me) {
+              if (!me || !me.uid) throw new Error("verify");
+              state.piUser = me.username || u;
+              addBadge("pioneer");
+              statusEl.textContent = F("connectDone", { u: state.piUser });
+              renderBadges();
+            });
+          }).catch(function (err) {
+            statusEl.textContent = (err && err.message === "verify") ? T("connectVerifyFailed") : T("connectFailed");
+          });
+        } catch (e) {
+          statusEl.textContent = T("connectFailed");
+        }
+      }
+
+      function toggleDemoPioneer() {
+        state.demoPioneer = !state.demoPioneer;
+        lsSet(K.pioneer, state.demoPioneer ? "1" : "0");
+        if (state.demoPioneer) {
+          addBadge("pioneer");
+          toast(T("toastDemoOn"));
+        } else {
+          if (!state.piUser) removeBadge("pioneer");
+          toast(T("toastDemoOff"));
+        }
+        renderBadges();
+      }
+
+      /* ---------------- TABS ---------------- */
+      var TABS = ["home", "action", "stories", "badge"];
+
+      function showTab(name) {
+        if (TABS.indexOf(name) === -1) name = "home";
+        for (var i = 0; i < TABS.length; i++) {
+          var t = TABS[i];
+          var panel = $("panel-" + t);
+          var btn = $("tab-" + t);
+          var on = t === name;
+          panel.hidden = !on;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-selected", on ? "true" : "false");
+        }
+        ssSet("ep_tab", name);
+        window.scrollTo(0, 0);
+      }
+
+      /* ---------------- render all ---------------- */
+      function renderAll() {
+        renderFact();
+        renderHome();
+        renderQuiz();
+        renderShare();
+        renderDonate();
+        renderStories();
+        renderBadges();
+        $("dateLine").textContent = dateLabel();
+      }
+
+      /* ---------------- events ---------------- */
+      $("langBtn").addEventListener("click", function () {
+        setLang(state.lang === "en" ? "ko" : "en");
+      });
+
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      for (var ti = 0; ti < tabBtns.length; ti++) {
+        tabBtns[ti].addEventListener("click", function () {
+          showTab(this.getAttribute("data-tab"));
+        });
+      }
+
+      $("factNext").addEventListener("click", function () {
+        state.factIndex = (state.factIndex + 1) % FACTS.length;
+        renderFact();
+      });
+
+      $("pledgeBtn").addEventListener("click", takePledge);
+
+      $("quizNext").addEventListener("click", quizNext);
+      $("quizRetry").addEventListener("click", quizRetry);
+
+      $("stylePost").addEventListener("click", function () {
+        state.shareStyle = "post";
+        renderShare();
+      });
+      $("styleMsg").addEventListener("click", function () {
+        state.shareStyle = "msg";
+        renderShare();
+      });
+
+      $("donorToggle").addEventListener("click", toggleDonor);
+      $("piConnectBtn").addEventListener("click", piConnect);
+      $("demoToggle").addEventListener("click", toggleDemoPioneer);
+
+      /* ---------------- init ---------------- */
+      // Initialize the Pi SDK once, before any Pi SDK call.
+      // Production (Mainnet): sandbox: false. Staging (Testnet): open with ?sandbox=1.
+      if (window.Pi && typeof window.Pi.init === "function") {
+        try {
+          window.Pi.init({
+            version: "2.0",
+            sandbox: new URLSearchParams(location.search).get("sandbox") === "1"
+          });
+        } catch (e) { /* plain browser / PiNet visitor without Pi SDK: continue */ }
+      }
+      applyStaticLang();
+      renderAll();
+      showTab(ssGet("ep_tab") || "home");
+    })();
+  </script>
+</body>
+</html>

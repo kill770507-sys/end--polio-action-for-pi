@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D2140" />
+  <title>Privacy Policy — End Polio Action for Pi</title>
+  <link rel="icon" type="image/png" href="logo-1024.png" />
+  <style>
+    :root {
+      --navy: #0d2140;
+      --navy-deep: #091730;
+      --ink: #15294a;
+      --ink-strong: #11213f;
+      --cream: #faf2e1;
+      --cream-hi: #fffbf1;
+      --gold: #e4b356;
+      --gold-deep: #c58f2a;
+      --gold-text-on-cream: #7a4e0a;
+      --muted-cream: #566278;
+      --muted-navy: #b9c7dd;
+      --line-cream: rgba(21, 41, 74, 0.14);
+      --line-navy: rgba(250, 242, 225, 0.14);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--navy);
+      color: var(--cream);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(1100px 460px at 86% -140px, rgba(228, 179, 86, 0.16), transparent 62%),
+        radial-gradient(700px 420px at -140px 30%, rgba(46, 92, 160, 0.32), transparent 70%),
+        var(--navy);
+      min-height: 100vh;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: calc(env(safe-area-inset-top) + 8px) 16px 8px;
+      background: rgba(9, 23, 48, 0.9);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-navy);
+    }
+
+    .brand-icon {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(228, 179, 86, 0.55);
+      display: block;
+    }
+
+    .site-title {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      font-family: "Hahmlet", Georgia, "Times New Roman", serif;
+      font-size: clamp(15px, 4.3vw, 18px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+
+    .back-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 179, 86, 0.55);
+      background: rgba(228, 179, 86, 0.08);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .back-btn:active {
+      transform: scale(0.96);
+      background: rgba(228, 179, 86, 0.18);
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 28px;
+    }
+
+    .sheet {
+      padding: 24px 20px 26px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(197, 143, 42, 0.35);
+      background: linear-gradient(180deg, #fcf5e6 0%, #f7eedb 100%);
+      color: var(--ink);
+      box-shadow: 0 14px 34px rgba(3, 10, 24, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-text-on-cream);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-family: "Hahmlet", Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 7vw, 34px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--ink-strong);
+    }
+
+    .updated {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted-cream);
+    }
+
+    .rule {
+      height: 1px;
+      margin: 18px 0 20px;
+      border: none;
+      background: var(--line-cream);
+    }
+
+    section {
+      margin: 0 0 22px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-family: "Hahmlet", Georgia, "Times New Roman", serif;
+      font-size: 17.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: var(--ink-strong);
+    }
+
+    p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.72;
+      color: #1c2e4e;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0 0 10px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 0 0 3px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #1c2e4e;
+    }
+
+    a {
+      color: var(--gold-text-on-cream);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .back-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-cream);
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(228, 179, 86, 0.6);
+      background: linear-gradient(180deg, #1f4278 0%, #15305a 100%);
+      color: var(--cream);
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(10, 25, 50, 0.3);
+      transition: transform 0.1s;
+    }
+
+    .btn-back:active {
+      transform: scale(0.99);
+    }
+
+    .footer {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4px 20px 36px;
+      color: #a9b9d2;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    .footer p {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #a9b9d2;
+    }
+
+    .footer a {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    @media (min-width: 620px) {
+      .shell {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .sheet {
+        padding: 32px 34px 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <img class="brand-icon" src="logo-1024.png" alt="" width="34" height="34" />
+    <p class="site-title">End Polio Action for Pi</p>
+    <a class="back-btn" href="index.html">← Back to app</a>
+  </header>
+
+  <main class="shell">
+    <article class="sheet">
+      <p class="eyebrow">End Polio Action for Pi</p>
+      <h1>Privacy Policy — End Polio Action for Pi</h1>
+      <p class="updated">Last updated: December 20, 2026</p>
+      <hr class="rule" />
+
+      <section>
+        <h2>WHO WE ARE</h2>
+        <p>End Polio Action for Pi is an independent, unofficial educational and awareness app created by Moran Sejin Hwang (Jessica), Rotary Club of Jeju Tammora, District 3662, South Korea. It is not affiliated with, endorsed by, sponsored by, or connected to Rotary International, The Rotary Foundation, any Rotary club or district, or Pi Network / Pi Core Team.</p>
+      </section>
+
+      <section>
+        <h2>WHAT THE APP STORES ON YOUR DEVICE</h2>
+        <p>The app works without an account. Your activity is saved only in your own browser's local storage on your device:</p>
+        <ul>
+          <li>your language choice (English or Korean);</li>
+          <li>whether you have taken today's pledge and the date of your last pledge;</li>
+          <li>your current pledge streak;</li>
+          <li>your best quiz score;</li>
+          <li>the badges you have earned;</li>
+          <li>a self-recorded &quot;Official Supporter&quot; toggle (only if you switch it on); and</li>
+          <li>a &quot;Demo Pioneer Sign-In&quot; preview toggle (only if you switch it on).</li>
+        </ul>
+        <p>This information stays on your device. We do not receive it, and we do not sell, rent, or share it.</p>
+      </section>
+
+      <section>
+        <h2>WHAT WE DO NOT COLLECT</h2>
+        <p>We do not ask for or collect your name, email address, phone number, postal address, national ID number, bank or card details, passwords, wallet addresses, wallet seed phrases, private keys, or any payment information. The app takes no payments and never collects donations or cryptocurrency. We do not use advertising, analytics, tracking pixels, or third-party cookies in the app.</p>
+      </section>
+
+      <section>
+        <h2>PI SIGN-IN</h2>
+        <p>Inside Pi Browser, you may choose to sign in with your Pi account using Pi Sign-in (Pi.authenticate). We request only the &quot;username&quot; scope. When you sign in, Pi returns your app-specific user ID (uid), your Pi username, and an access token. The access token is sent to our server solely to confirm your identity with the Pi Platform API (GET <a href="https://api.minepi.com/v2/me" target="_blank" rel="noopener noreferrer">https://api.minepi.com/v2/me</a>); we do not store the token. If you sign in, we may store your uid and username together with your pledge, quiz, and badge progress so your progress can follow your Pi account. Signing in is optional; every feature except the Pi Pioneer badge works without it.</p>
+      </section>
+
+      <section>
+        <h2>DEMO PIONEER SIGN-IN</h2>
+        <p>For testing outside Pi Browser, the app includes a local &quot;Demo Pioneer Sign-In&quot; preview toggle. It does not use a real Pi account, is stored only on your device, and sends nothing to us.</p>
+      </section>
+
+      <section>
+        <h2>EXTERNAL LINKS</h2>
+        <p>The app contains links to outside websites: Rotary's official donation page (<a href="https://www.rotary.org/en/donate" target="_blank" rel="noopener noreferrer">https://www.rotary.org/en/donate</a>), our blog (<a href="https://piforendpolio.blogspot.com/" target="_blank" rel="noopener noreferrer">https://piforendpolio.blogspot.com/</a>), the public sources cited for facts (for example rotary.org, WHO, and news reports), and social sharing links for X and Facebook. When you open one of these links, that website's own privacy policy applies.</p>
+      </section>
+
+      <section>
+        <h2>CHILDREN</h2>
+        <p>The app is intended for a general audience and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+      </section>
+
+      <section>
+        <h2>YOUR CHOICES</h2>
+        <p>You can clear your local data at any time by clearing site data for this app in your browser settings. If you have signed in and want the record linked to your Pi username deleted, email us and we will delete it.</p>
+      </section>
+
+      <section>
+        <h2>CHANGES TO THIS POLICY</h2>
+        <p>We may update this policy as the app grows. The date at the top shows when it was last changed; significant changes will also be announced in the app or on our blog.</p>
+      </section>
+
+      <section>
+        <h2>DONATIONS AND SAFETY</h2>
+        <p>This app does not collect donations or cryptocurrency and does not accept money in any form. If you wish to support polio eradication, give only through Rotary's official donation page: <a href="https://www.rotary.org/en/donate" target="_blank" rel="noopener noreferrer">https://www.rotary.org/en/donate</a>. No one connected with this app will ever ask you for Pi, money, gift cards, a wallet address, a seed phrase, or a password. Nothing in the app is financial, medical, legal, or tax advice, and no claim is made about the price, value, cash-out, or future of Pi.</p>
+      </section>
+
+      <section>
+        <h2>CONTACT</h2>
+        <p>Questions about this policy: Jessica (Moran Sejin Hwang) — <a href="mailto:770507@gmail.com">770507@gmail.com</a></p>
+      </section>
+
+      <div class="back-wrap">
+        <a class="btn-back" href="index.html">← Back to End Polio Action for Pi</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>End Polio Action for Pi is an independent, unofficial educational and awareness app created by Moran Sejin Hwang (Jessica), Rotary Club of Jeju Tammora, District 3662, South Korea. It is not affiliated with, endorsed by, sponsored by, or connected to Rotary International, The Rotary Foundation, any Rotary club or district, or Pi Network / Pi Core Team. Donations are accepted only through Rotary's official donation page: <a href="https://www.rotary.org/en/donate" target="_blank" rel="noopener noreferrer">https://www.rotary.org/en/donate</a>.</p>
+  </footer>
+
+</body>
+</html>
