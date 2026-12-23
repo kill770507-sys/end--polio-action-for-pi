@@ -1285,7 +1285,7 @@
 
     .tab-inner {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 4px;
       max-width: 820px;
       margin: 0 auto;
@@ -1351,6 +1351,545 @@
     .toast.show {
       opacity: 1;
       transform: translate(-50%, 0);
+    }
+
+
+    /* ---------- Missions tab ---------- */
+    .ms-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1px dashed rgba(228, 179, 86, 0.55);
+      background: rgba(250, 242, 225, 0.055);
+      color: #e3dbc7;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .ms-banner > svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      color: var(--gold);
+    }
+
+    .ms-banner-text {
+      margin: 0;
+    }
+
+    .ms-banner-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      margin-top: 2px;
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .ms-summary {
+      background: linear-gradient(180deg, #fff9ea 0%, #f8edd4 100%);
+    }
+
+    .ms-sum-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ms-sum-head h2 {
+      margin: 0;
+    }
+
+    .ms-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .ms-pill.local {
+      background: rgba(21, 41, 74, 0.08);
+      border: 1px solid rgba(21, 41, 74, 0.18);
+      color: #3a4862;
+    }
+
+    .ms-pill.live {
+      background: #12264a;
+      color: #f5d58f;
+      border: 1px solid rgba(228, 179, 86, 0.55);
+    }
+
+    .ms-pill.planned {
+      background: rgba(228, 179, 86, 0.1);
+      color: var(--gold);
+      border: 1px solid rgba(228, 179, 86, 0.45);
+    }
+
+    .ms-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .ms-stat {
+      padding: 12px 6px;
+      border-radius: 16px;
+      background: rgba(21, 41, 74, 0.06);
+      border: 1px solid rgba(21, 41, 74, 0.1);
+      text-align: center;
+    }
+
+    .ms-stat-num {
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: clamp(21px, 6vw, 28px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ms-stat-label {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #526180;
+    }
+
+    .ms-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ms-bchip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(21, 41, 74, 0.24);
+      color: #7c88a0;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .ms-bchip.earned {
+      border-style: solid;
+      border-color: rgba(197, 143, 42, 0.6);
+      background: #f3e1b8;
+      color: #3b2603;
+    }
+
+    .ms-note {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #6a5833;
+    }
+
+    .ms-section-head {
+      padding: 8px 4px 0;
+    }
+
+    .ms-eyebrow {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .ms-section-head h2 {
+      margin: 4px 0 4px;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+
+    .ms-section-head p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted-navy);
+    }
+
+    .ms-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .ms-num {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: #12264a;
+      color: #f5d58f;
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .ms-card-titles {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ms-card-titles h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .ms-kicker {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-text-on-cream);
+    }
+
+    .ms-form-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .ms-input {
+      flex: 1 1 0%;
+      width: 0;
+      min-width: 0;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(21, 41, 74, 0.24);
+      background: var(--cream-hi);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .ms-input::placeholder {
+      color: #8791a3;
+      font-weight: 500;
+    }
+
+    .ms-input:focus {
+      border-color: var(--gold-deep);
+    }
+
+    .ms-inline-btn {
+      flex: 0 0 auto;
+      width: auto;
+      margin-top: 0;
+      padding: 0 16px;
+      white-space: nowrap;
+    }
+
+    .ms-demo-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: rgba(228, 179, 86, 0.14);
+      border-color: rgba(197, 143, 42, 0.55);
+      color: #5c3c07;
+    }
+
+    .ms-sim {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 0;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #8a5a14;
+    }
+
+    .ms-sim::before {
+      content: "";
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .ms-quick-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ms-quick {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(197, 143, 42, 0.55);
+      background: rgba(228, 179, 86, 0.14);
+      color: #5c3c07;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .ms-quick:active {
+      transform: scale(0.985);
+      background: rgba(228, 179, 86, 0.26);
+    }
+
+    .ms-progress-block {
+      margin-top: 14px;
+    }
+
+    .ms-progress-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ms-progress-label,
+    .ms-relay-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-strong);
+    }
+
+    .ms-progress-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: #526180;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .ms-bar {
+      height: 14px;
+      margin-top: 7px;
+      border-radius: 999px;
+      background: rgba(21, 41, 74, 0.1);
+      overflow: hidden;
+    }
+
+    .ms-bar-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d79a33 0%, #f1c469 100%);
+      transition: width 0.35s ease;
+    }
+
+    .ms-relay-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(21, 41, 74, 0.12);
+      background: rgba(21, 41, 74, 0.05);
+    }
+
+    .ms-bar-relay .ms-bar-fill {
+      background: linear-gradient(90deg, #1f5f8a 0%, #3f93b8 100%);
+    }
+
+    .ms-relay-ends {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #6a7890;
+    }
+
+    .ms-status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(31, 106, 74, 0.08);
+      border: 1px solid rgba(31, 106, 74, 0.25);
+      color: #1c4b37;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .ms-status:empty {
+      display: none;
+    }
+
+    .ms-err {
+      margin: 8px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--bad);
+    }
+
+    .ms-quiz-score {
+      margin: 4px 0 6px;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--ink-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ms-share-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-cream);
+    }
+
+    .ms-share-box h3 {
+      margin-bottom: 4px;
+    }
+
+    .ms-share-text {
+      min-height: 132px;
+      font-size: 13.5px;
+    }
+
+    .ms-copy-btn {
+      margin-top: 10px;
+      min-height: 50px;
+      font-size: 16px;
+    }
+
+    .ms-copy-note {
+      margin: 8px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ok);
+    }
+
+    .ms-copy-note:empty {
+      display: none;
+    }
+
+    .ms-road {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .ms-road-card {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line-navy);
+      background: linear-gradient(180deg, rgba(250, 242, 225, 0.085), rgba(250, 242, 225, 0.035));
+      color: var(--cream);
+    }
+
+    .ms-road-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ms-road-icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 179, 86, 0.4);
+      background: rgba(228, 179, 86, 0.1);
+      color: var(--gold);
+    }
+
+    .ms-road-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .ms-road-top .ms-num {
+      width: 30px;
+      height: 26px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid var(--line-navy);
+      color: var(--muted-navy);
+      font-size: 11.5px;
+    }
+
+    .ms-road-top .ms-pill {
+      margin-left: auto;
+    }
+
+    .ms-road-card h3 {
+      margin: 0 0 6px;
+      font-family: "Hahmlet", Georgia, serif;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--cream);
+    }
+
+    .ms-focus {
+      align-self: flex-start;
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(228, 179, 86, 0.12);
+      border: 1px solid rgba(228, 179, 86, 0.3);
+      color: #f0d08a;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .ms-road-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #c8d4e6;
+    }
+
+    .footer-sign {
+      padding-top: 12px;
+      border-top: 1px solid var(--line-navy);
+      color: #d9cba9;
+      font-weight: 600;
+    }
+
+    @media (min-width: 620px) {
+      .ms-road {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     /* ---------- Wide screens ---------- */
@@ -1585,6 +2124,162 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
         </div>
       </article>
     </section>
+
+    <!-- ============ MISSIONS ============ -->
+    <section class="tab-panel" id="panel-missions" role="tabpanel" aria-labelledby="tab-missions" data-tab="missions" hidden>
+
+      <div class="ms-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.4v.01"></path></svg>
+        <div>
+          <p class="ms-banner-text" data-i18n="msBanner"></p>
+          <a class="ms-banner-link" href="https://www.rotary.org/en/donate" target="_blank" rel="noopener noreferrer"><span data-i18n="msBannerLink"></span></a>
+        </div>
+      </div>
+
+      <article class="sheet ms-summary" id="msSummary">
+        <div class="ms-sum-head">
+          <h2 data-i18n="msSummaryTitle"></h2>
+          <span class="ms-pill local" data-i18n="msSummaryPill"></span>
+        </div>
+        <div class="ms-stats">
+          <div class="ms-stat">
+            <div class="ms-stat-num" id="msPoints">0</div>
+            <div class="ms-stat-label" data-i18n="msStatPoints"></div>
+          </div>
+          <div class="ms-stat">
+            <div class="ms-stat-num" id="msDone">0 / 3</div>
+            <div class="ms-stat-label" data-i18n="msStatMissions"></div>
+          </div>
+          <div class="ms-stat">
+            <div class="ms-stat-num" id="msBadgeCount">0 / 4</div>
+            <div class="ms-stat-label" data-i18n="msStatBadges"></div>
+          </div>
+        </div>
+        <div class="ms-badge-row" id="msBadgeRow"></div>
+        <p class="ms-note" data-i18n="msSummaryNote"></p>
+      </article>
+
+      <div class="ms-section-head">
+        <span class="ms-eyebrow" data-i18n="msLiveEyebrow"></span>
+        <h2 data-i18n="msLiveTitle"></h2>
+        <p data-i18n="msLiveSub"></p>
+      </div>
+
+      <!-- Live MVP 1: Service QR Check-In -->
+      <article class="sheet ms-card" id="msQrCard">
+        <div class="ms-card-head">
+          <span class="ms-num" aria-hidden="true">01</span>
+          <div class="ms-card-titles">
+            <h2 data-i18n="msQrTitle"></h2>
+            <p class="ms-kicker" data-i18n="msQrKicker"></p>
+          </div>
+          <span class="ms-pill live" data-i18n="msLivePill"></span>
+        </div>
+        <p class="sheet-sub" data-i18n="msQrDesc"></p>
+        <div class="ms-form-row">
+          <input class="ms-input" id="msQrCode" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+          <button class="btn-outline-dark ms-inline-btn" id="msQrSubmit" type="button"><span data-i18n="msQrSubmit"></span></button>
+        </div>
+        <button class="btn-ghost ms-demo-btn" id="msQrDemo" type="button"><span data-i18n="msQrDemo"></span></button>
+        <p class="ms-sim" data-i18n="msQrSim"></p>
+        <div class="ms-status" id="msQrStatus" aria-live="polite"></div>
+        <p class="ms-err" id="msQrErr" role="alert" hidden></p>
+      </article>
+
+      <!-- Live MVP 2: Walk for Polio -->
+      <article class="sheet ms-card" id="msWalkCard">
+        <div class="ms-card-head">
+          <span class="ms-num" aria-hidden="true">02</span>
+          <div class="ms-card-titles">
+            <h2 data-i18n="msWalkTitle"></h2>
+            <p class="ms-kicker" data-i18n="msWalkKicker"></p>
+          </div>
+          <span class="ms-pill live" data-i18n="msLivePill"></span>
+        </div>
+        <p class="sheet-sub" data-i18n="msWalkDesc"></p>
+
+        <div class="ms-form-row">
+          <input class="ms-input" id="msStepsInput" type="number" inputmode="numeric" min="0" max="100000" step="100" />
+          <button class="btn-outline-dark ms-inline-btn" id="msStepsSave" type="button"><span data-i18n="msWalkSave"></span></button>
+        </div>
+        <div class="ms-quick-row">
+          <button class="ms-quick" id="msStep1k" type="button">+1,000</button>
+          <button class="ms-quick" id="msStep5k" type="button">+5,000</button>
+        </div>
+
+        <div class="ms-progress-block">
+          <div class="ms-progress-top">
+            <span class="ms-progress-label" data-i18n="msWalkGoalLabel"></span>
+            <span class="ms-progress-val" id="msWalkTodayVal"></span>
+          </div>
+          <div class="ms-bar" id="msWalkBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ms-bar-fill" id="msWalkFill"></span></div>
+        </div>
+
+        <div class="ms-relay-box">
+          <div class="ms-progress-top">
+            <span class="ms-relay-title" data-i18n="msWalkRelayTitle"></span>
+            <span class="ms-progress-val" id="msRelayPct">0%</span>
+          </div>
+          <div class="ms-bar ms-bar-relay"><span class="ms-bar-fill" id="msRelayFill"></span></div>
+          <div class="ms-relay-ends"><span data-i18n="msWalkJeju"></span><span data-i18n="msWalkLagos"></span></div>
+          <p class="ms-note" id="msWalkRelayNote"></p>
+        </div>
+
+        <p class="ms-err" id="msWalkErr" role="alert" hidden></p>
+        <div class="ms-status" id="msWalkStatus" aria-live="polite"></div>
+      </article>
+
+      <!-- Live MVP 3: 30-Sec Polio Quiz & Share -->
+      <article class="sheet ms-card" id="msQuizCard">
+        <div class="ms-card-head">
+          <span class="ms-num" aria-hidden="true">03</span>
+          <div class="ms-card-titles">
+            <h2 data-i18n="msQuizTitle"></h2>
+            <p class="ms-kicker" data-i18n="msQuizKicker"></p>
+          </div>
+          <span class="ms-pill live" data-i18n="msLivePill"></span>
+        </div>
+        <p class="sheet-sub" data-i18n="msQuizDesc"></p>
+
+        <div id="msQuizPlay">
+          <div class="quiz-meta">
+            <span class="quiz-progress" id="msQuizProgress"></span>
+            <div class="segs" id="msQuizSegs" aria-hidden="true">
+              <span class="seg"></span><span class="seg"></span><span class="seg"></span>
+            </div>
+          </div>
+          <h3 class="quiz-q" id="msQuizQ"></h3>
+          <div class="options" id="msQuizOpts"></div>
+          <div class="feedback" id="msQuizFeedback" aria-live="polite" hidden>
+            <p class="fb-head" id="msQuizFbHead"></p>
+            <p class="fb-exp" id="msQuizFbExp"></p>
+          </div>
+          <button class="pledge-btn quiz-next" id="msQuizNext" type="button" hidden><span id="msQuizNextLabel"></span></button>
+        </div>
+
+        <div id="msQuizDone" hidden>
+          <p class="result-label" data-i18n="msQuizScoreLabel"></p>
+          <div class="ms-quiz-score" id="msQuizScore"></div>
+          <p class="result-msg" id="msQuizMsg"></p>
+          <div class="ms-share-box">
+            <h3 data-i18n="msQuizShareTitle"></h3>
+            <p class="sheet-sub" data-i18n="msQuizShareHint"></p>
+            <textarea class="share-box ms-share-text" id="msQuizShareText" readonly rows="5" spellcheck="false"></textarea>
+            <button class="pledge-btn ms-copy-btn" id="msQuizCopy" type="button"><span data-i18n="msQuizCopy"></span></button>
+            <p class="ms-copy-note" id="msQuizCopyNote" aria-live="polite"></p>
+          </div>
+          <button class="btn-ghost result-retry" id="msQuizRetry" type="button"><span data-i18n="msQuizRetry"></span></button>
+        </div>
+      </article>
+
+      <div class="ms-section-head">
+        <span class="ms-eyebrow" data-i18n="msRoadEyebrow"></span>
+        <h2 data-i18n="msRoadTitle"></h2>
+        <p data-i18n="msRoadSub"></p>
+      </div>
+
+      <div class="ms-road" id="msRoad"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -1594,6 +2289,7 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
       <a href="https://www.rotary.org/en/donate" target="_blank" rel="noopener noreferrer">rotary.org/en/donate</a>
       <a href="privacy.html" data-i18n="privacyLink">Privacy Policy</a>
     </p>
+    <p class="footer-sign">— Moran Sejin Hwang (Jessica), Jeju Tammora Women Rotary Club, District 3662, South Korea<br />— 국제로타리 3662지구 제주탐모라여성로타리클럽 모란 황세진 (Jessica)</p>
   </footer>
 
   <nav class="tabbar">
@@ -1601,6 +2297,10 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
       <button class="tab-btn active" id="tab-home" type="button" role="tab" data-tab="home" aria-selected="true" aria-controls="panel-home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.6 2.6L16 9.6"></path></svg>
         <span data-i18n="tabToday"></span>
+      </button>
+      <button class="tab-btn" id="tab-missions" type="button" role="tab" data-tab="missions" aria-selected="false" aria-controls="panel-missions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.6"></circle><path d="M12 3v2.2"></path><path d="M12 18.8V21"></path><path d="M3 12h2.2"></path><path d="M18.8 12H21"></path></svg>
+        <span data-i18n="tabMissions"></span>
       </button>
       <button class="tab-btn" id="tab-action" type="button" role="tab" data-tab="action" aria-selected="false" aria-controls="panel-action">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4H4z"></path><path d="M17.5 9.2a4 4 0 0 1 0 5.6"></path><path d="M7.6 14.2l1.5 4.3"></path></svg>
@@ -1631,7 +2331,12 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
         quiz: "ep_quiz_best",
         badges: "ep_badges",
         donor: "ep_donor_self",
-        pioneer: "ep_demo_pioneer"
+        pioneer: "ep_demo_pioneer",
+        msPoints: "ep_ms_poi",
+        msBadges: "ep_ms_badges",
+        msQr: "ep_ms_qr",
+        msWalk: "ep_ms_walk",
+        msQuiz: "ep_ms_quiz"
       };
 
       function lsGet(k) {
@@ -1852,7 +2557,7 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
       var I18N = {
         en: {
           notice: "Unofficial community awareness prototype · Not affiliated with Rotary International or Pi Network",
-          tabToday: "Today", tabAction: "Action", tabStories: "Stories", tabBadge: "My Badge",
+          tabToday: "Today", tabMissions: "Missions", tabAction: "Action", tabStories: "Stories", tabBadge: "My Badge",
           factTitle: "Today's verified fact",
           factNext: "Show another fact",
           pledgeTitle: "Today's pledge",
@@ -1899,9 +2604,9 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
           donorCaption: "Self-recorded only — this app cannot verify donations. Switching this on adds a self-reported supporter badge; switching it off removes it.",
           storyTitle: "Founder's story",
           storyRole: "Founder, End Polio Action for Pi · Pi for End Polio Global",
-          storyClub: "Rotary Club of Jeju Tammora, District 3662, South Korea",
+          storyClub: "Jeju Tammora Women Rotary Club, District 3662, South Korea",
           blogTitle: "From the blog",
-          blogSub: "Pi for End Polio Global — six published posts",
+          blogSub: "Pi for End Polio Global — eight published posts",
           blogVisit: "Visit the blog · piforendpolio.blogspot.com →",
           badgeTitle: "My badges",
           badgeCount: "{e} of {t} earned",
@@ -1922,7 +2627,71 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
           demoSub: "For judges testing outside Pi Browser. No real Pi account is used; this is saved on this device only.",
           demoOn: "Signed in as @demo_pioneer",
           demoOff: "Not signed in",
-          disclaimer: "End Polio Action for Pi is an independent, unofficial educational and awareness prototype created by Moran Sejin Hwang (Jessica), Rotary Club of Jeju Tammora, District 3662, South Korea. It is not affiliated with, endorsed by, sponsored by, or connected to Rotary International, The Rotary Foundation, any Rotary club or district, or Pi Network / Pi Core Team, and it does not use their official logos. This app does not collect or forward donations or cryptocurrency; never send Pi, funds, a wallet address, a seed phrase, or a password to anyone claiming to represent this campaign. Donations are accepted only through Rotary's official donation page: https://www.rotary.org/en/donate. Nothing here is financial, medical, legal, or tax advice, and no claim is made about the price, value, cash-out, or future of Pi. Community counters include clearly labelled illustrative demo data.",
+          disclaimer: "End Polio Action for Pi is an independent, unofficial educational and awareness prototype created by Moran Sejin Hwang (Jessica), Jeju Tammora Women Rotary Club, District 3662, South Korea. It is not affiliated with, endorsed by, sponsored by, or connected to Rotary International, The Rotary Foundation, any Rotary club or district, or Pi Network / Pi Core Team, and it does not use their official logos. This app does not collect or forward donations or cryptocurrency; never send Pi, funds, a wallet address, a seed phrase, or a password to anyone claiming to represent this campaign. Donations are accepted only through Rotary's official donation page: https://www.rotary.org/en/donate. Nothing here is financial, medical, legal, or tax advice, and no claim is made about the price, value, cash-out, or future of Pi. Community counters include clearly labelled illustrative demo data.",
+          msBanner: "Verified actions earn Proof-of-Impact (PoI) points & badges. Future rewards may connect only through official sponsors, ad revenue, or eligible Pi ecosystem incentives—no coins are minted out of thin air, and real donations go only to rotary.org/en/donate.",
+          msBannerLink: "Official page: rotary.org/en/donate ↗",
+          msSummaryTitle: "My mission summary",
+          msSummaryPill: "PoI · saved on this device",
+          msStatPoints: "PoI points",
+          msStatMissions: "Missions done",
+          msStatBadges: "Badges earned",
+          msSummaryNote: "Demo prototype: points, badges, and mission records stay in this browser (localStorage) so persistence across reloads can be tested. Nothing is minted or paid out.",
+          msLiveEyebrow: "Live MVP · Working now",
+          msLiveTitle: "3 missions you can do right now",
+          msLiveSub: "Each verified action adds Proof-of-Impact points and a badge, and stays saved on this device.",
+          msLivePill: "Live MVP",
+          msQrKicker: "Rotary community service · +30 PoI",
+          msQrTitle: "Service QR Check-In",
+          msQrDesc: "Log a community service session with a one-time session code. In the full release, a volunteer event displays a QR code that opens a short-lived code. In this demo, tap the demo button or enter any new code.",
+          msQrPlaceholder: "Session code",
+          msQrSubmit: "Check in",
+          msQrDemo: "Try Demo Session Code",
+          msQrSim: "Demo Simulation — saved on this device only; no real attendance is recorded",
+          msQrDone: "Checked in: {code} · {time} · 60 min service · +30 PoI",
+          msQrCount: "{n} service check-in(s) saved · Demo Simulation",
+          msQrErrEmpty: "Enter a one-time session code first, or tap Try Demo Session Code.",
+          msQrErrBad: "Use 4–20 letters, numbers, or dashes for the session code.",
+          msQrErrUsed: "That code has already been used. One-time session codes work only once.",
+          msWalkKicker: "Polio-free everyday · +20 / +40 PoI",
+          msWalkTitle: "Walk for Polio",
+          msWalkDesc: "Log today's steps toward a 10,000-step personal goal and move the symbolic Jeju → Lagos global relay forward. +20 PoI at 5,000 steps, +40 PoI at 10,000 — once a day; the higher tier replaces the lower.",
+          msWalkPlaceholder: "Steps today",
+          msWalkSave: "Save steps",
+          msWalkGoalLabel: "Daily goal · 10,000 steps",
+          msWalkTodayVal: "{n} / 10,000 steps",
+          msWalkRelayTitle: "Jeju → Lagos Global Relay",
+          msWalkJeju: "Jeju, KR",
+          msWalkLagos: "Lagos, NG",
+          msWalkRelayNote: "Your cumulative steps: {n}. Demo scale: 100,000 steps ≈ the 12,000 km Jeju → Lagos route.",
+          msWalkTodayNote: "Today: {n} steps · {pts} PoI earned for walking today",
+          msWalkErr: "Enter a step count between 0 and 100,000.",
+          msWalkAward20: "+20 PoI · 5,000 steps reached",
+          msWalkAward40: "+40 PoI total today · 10,000-step goal reached!",
+          msWalkSaved: "Steps saved: {n} today",
+          msQuizKicker: "One fact, one share · +15 PoI",
+          msQuizTitle: "30-Sec Polio Quiz & Share",
+          msQuizDesc: "Three quick questions on verified End Polio facts, rotating each round. Answer all three, then copy the short message and send it to one person. +15 PoI once a day.",
+          msQuizQProgress: "Question {i} of 3",
+          msQuizNext: "Next question",
+          msQuizFinish: "See my score",
+          msQuizCorrectHead: "Correct!",
+          msQuizWrongHead: "Not quite.",
+          msQuizScoreLabel: "You scored",
+          msQuizMsgGreat: "Perfect! You know the facts behind the fight.",
+          msQuizMsgGood: "Nice work — you got {s} of 3.",
+          msQuizMsgAgain: "Good try — review the answers and share the facts.",
+          msQuizShareTitle: "Share one fact",
+          msQuizShareHint: "Copy this message and send it to one person. The +15 PoI share credit is awarded once per day.",
+          msQuizCopy: "Copy share message",
+          msQuizCopied: "Copied! Send it to one person. +15 PoI added.",
+          msQuizCopiedAlready: "Copied! Today's +15 PoI was already awarded — the message is ready to send.",
+          msQuizCopyFail: "Could not copy automatically — long-press the text above to copy it.",
+          msQuizRetry: "Play again (questions rotate)",
+          msRoadEyebrow: "Phase 2 · Mission Roadmap",
+          msRoadTitle: "7 more missions on the way",
+          msRoadSub: "Planned concepts, each tagged with a Rotary Area of Focus. None of these are active yet — the cards preview how each mission would be verified in Phase 2.",
+          msRoadPill: "Phase 2 · Planned",
+          msToastPts: "+{n} PoI",
           toastPledged: "Pledge stamped for today.",
           toastBadge: "Badge unlocked: {name}",
           toastDonorOn: "Self-reported supporter badge added.",
@@ -1933,7 +2702,7 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
         },
         ko: {
           notice: "비공식 민간 인식 캠페인 프로토타입 · 로타리 인터내셔널·Pi Network와 무관",
-          tabToday: "오늘", tabAction: "실천", tabStories: "이야기", tabBadge: "내 배지",
+          tabToday: "오늘", tabMissions: "미션", tabAction: "실천", tabStories: "이야기", tabBadge: "내 배지",
           factTitle: "오늘의 확인된 사실",
           factNext: "다른 사실 보기",
           pledgeTitle: "오늘의 서약",
@@ -1971,7 +2740,7 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
           shareSub: "아래 글을 길게 눌러 선택·복사하거나 공유 버튼을 눌러 주세요.",
           sharePost: "SNS 게시글", shareMsg: "짧은 메시지",
           shareMsgTip: "이 글을 복사해 친구나 클럽 단체방에 보내 보세요.",
-          shareBlog: "블로그에서 6편 모두 읽기 →",
+          shareBlog: "블로그에서 8편 모두 읽기 →",
           donateTitle: "안전하게 기부하기",
           donateBody: "기부는 로타리 공식 기부 페이지에서만 받습니다. 이 앱은 Pi나 돈, 지갑 정보를 결코 모으지 않으며 Pi의 가격·가치에 대해 어떤 약속도 하지 않습니다.",
           donateBtn: "로타리 공식 페이지에서 기부하기",
@@ -1980,9 +2749,9 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
           donorCaption: "본인이 직접 기록하는 항목이며 이 앱은 기부 여부를 확인할 수 없습니다. 켜면 '공식 기부 참여' 배지가 추가되고, 끄면 사라집니다.",
           storyTitle: "만든 사람의 이야기",
           storyRole: "End Polio Action for Pi · Pi for End Polio Global 창립자",
-          storyClub: "국제로타리 3662지구 제주탐모라 로타리클럽",
+          storyClub: "국제로타리 3662지구 제주탐모라여성로타리클럽",
           blogTitle: "블로그에서",
-          blogSub: "Pi for End Polio Global — 공개된 글 6편",
+          blogSub: "Pi for End Polio Global — 공개된 글 8편",
           blogVisit: "블로그 방문하기 · piforendpolio.blogspot.com →",
           badgeTitle: "나의 배지",
           badgeCount: "{t}개 중 {e}개 획득",
@@ -2003,7 +2772,71 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
           demoSub: "Pi Browser 밖에서 테스트하는 심사위원용입니다. 실제 Pi 계정을 사용하지 않으며 이 기기에만 저장됩니다.",
           demoOn: "@demo_pioneer 데모 파이오니어로 로그인됨",
           demoOff: "로그인 안 됨",
-          disclaimer: "End Polio Action for Pi는 모란 황세진(Jessica, 국제로타리 3662지구 제주탐모라 로타리클럽)이 만든 독립적·비공식 교육 및 인식 제고 프로토타입입니다. 로타리 인터내셔널, 더 로타리 재단, 어떤 로타리 클럽·지구, Pi Network / Pi Core Team과도 공식 승인·제휴·후원·연결 관계가 없으며, 공식 로고를 사용하지 않습니다. 이 앱은 기부금이나 암호화폐를 모금·전달하지 않습니다. 이 캠페인을 대표한다고 말하는 누구에게도 Pi, 돈, 지갑 주소, 시드 문구, 비밀번호를 보내지 마세요. 기부는 로타리 공식 기부 페이지(https://www.rotary.org/en/donate)에서만 받습니다. 이 앱의 어떤 내용도 재무·의학·법률·세무 자문이 아니며, Pi의 가격·가치·현금화·미래에 대해 어떤 약속도 하지 않습니다. 커뮤니티 수치에는 명시된 예시(데모) 데이터가 포함되어 있습니다.",
+          disclaimer: "End Polio Action for Pi는 모란 황세진(Jessica, 국제로타리 3662지구 제주탐모라여성로타리클럽)이 만든 독립적·비공식 교육 및 인식 제고 프로토타입입니다. 로타리 인터내셔널, 더 로타리 재단, 어떤 로타리 클럽·지구, Pi Network / Pi Core Team과도 공식 승인·제휴·후원·연결 관계가 없으며, 공식 로고를 사용하지 않습니다. 이 앱은 기부금이나 암호화폐를 모금·전달하지 않습니다. 이 캠페인을 대표한다고 말하는 누구에게도 Pi, 돈, 지갑 주소, 시드 문구, 비밀번호를 보내지 마세요. 기부는 로타리 공식 기부 페이지(https://www.rotary.org/en/donate)에서만 받습니다. 이 앱의 어떤 내용도 재무·의학·법률·세무 자문이 아니며, Pi의 가격·가치·현금화·미래에 대해 어떤 약속도 하지 않습니다. 커뮤니티 수치에는 명시된 예시(데모) 데이터가 포함되어 있습니다.",
+          msBanner: "검증된 실천은 Proof-of-Impact(PoI) 포인트와 배지를 받습니다. 향후 보상은 공식 스폰서, 광고 수익 또는 자격을 갖춘 Pi 생태계 인센티브를 통해서만 연결될 수 있습니다. 공중에서 코인을 만들어 내지 않으며, 실제 기부는 rotary.org/en/donate를 통해서만 받습니다.",
+          msBannerLink: "공식 페이지: rotary.org/en/donate ↗",
+          msSummaryTitle: "내 미션 요약",
+          msSummaryPill: "PoI · 이 기기에 저장",
+          msStatPoints: "PoI 포인트",
+          msStatMissions: "완료 미션",
+          msStatBadges: "획득 배지",
+          msSummaryNote: "데모 프로토타입: 포인트·배지·미션 기록은 이 브라우저(localStorage)에만 저장되어 새로고침 후에도 유지됩니다. 실제 코인 발행이나 지급은 없습니다.",
+          msLiveEyebrow: "Live MVP · 지금 바로 작동",
+          msLiveTitle: "지금 바로 해볼 수 있는 3개 미션",
+          msLiveSub: "검증된 실천마다 Proof-of-Impact 포인트와 배지가 쌓이며 이 기기에 저장됩니다.",
+          msLivePill: "Live MVP",
+          msQrKicker: "로타리 지역봉사 · +30 PoI",
+          msQrTitle: "봉사 QR 체크인",
+          msQrDesc: "일회성 세션 코드로 지역봉사 참여를 기록합니다. 정식 버전에서는 봉사 행사장의 QR 코드가 짧은 유효시간의 코드를 엽니다. 지금은 데모 버튼을 누르거나 새 코드를 입력해 체험해 보세요.",
+          msQrPlaceholder: "세션 코드",
+          msQrSubmit: "체크인",
+          msQrDemo: "데모 세션 코드 체험",
+          msQrSim: "Demo Simulation — 이 기기에만 저장되며 실제 참석 기록은 남지 않습니다",
+          msQrDone: "체크인 완료: {code} · {time} · 봉사 60분 · +30 PoI",
+          msQrCount: "이 기기에 저장된 봉사 체크인 {n}건 · Demo Simulation",
+          msQrErrEmpty: "먼저 일회성 세션 코드를 입력하거나 '데모 세션 코드 체험'을 눌러 주세요.",
+          msQrErrBad: "세션 코드는 영문·숫자·하이픈 4~20자로 입력해 주세요.",
+          msQrErrUsed: "이미 사용한 코드입니다. 일회성 세션 코드는 한 번만 사용할 수 있습니다.",
+          msWalkKicker: "폴리오 제로 만보 릴레이 · +20 / +40 PoI",
+          msWalkTitle: "Walk for Polio",
+          msWalkDesc: "오늘 걸음 수를 10,000보 개인 목표에 맞춰 기록하고, 상징적인 '제주 → 라고스' 글로벌 릴레이를 앞으로 나아가게 합니다. 5,000보 이상 +20 PoI, 10,000보 이상 +40 PoI — 하루 한 번, 높은 단계가 낮은 단계를 대체합니다.",
+          msWalkPlaceholder: "오늘 걸음 수",
+          msWalkSave: "걸음 저장",
+          msWalkGoalLabel: "오늘의 목표 · 10,000보",
+          msWalkTodayVal: "{n} / 10,000보",
+          msWalkRelayTitle: "Jeju → Lagos Global Relay",
+          msWalkJeju: "제주 (KR)",
+          msWalkLagos: "라고스 (NG)",
+          msWalkRelayNote: "내 누적 걸음: {n}보. 데모 환산: 100,000보 ≈ 제주 → 라고스 12,000 km.",
+          msWalkTodayNote: "오늘 {n}보 · 오늘 걸음으로 적립된 PoI {pts}점",
+          msWalkErr: "0에서 100,000 사이의 걸음 수를 입력해 주세요.",
+          msWalkAward20: "+20 PoI · 5,000보 달성",
+          msWalkAward40: "오늘 +40 PoI · 10,000보 목표 달성!",
+          msWalkSaved: "오늘 {n}보 저장됨",
+          msQuizKicker: "한 가지 사실, 한 사람에게 · +15 PoI",
+          msQuizTitle: "30초 소아마비 퀴즈 & 나누기",
+          msQuizDesc: "검증된 End Polio 사실에서 낸 3문항이 회차마다 순환합니다. 3문항에 모두 답한 뒤 짧은 메시지를 복사해 한 사람에게 전해 보세요. +15 PoI는 하루 한 번.",
+          msQuizQProgress: "3문항 중 {i}번째",
+          msQuizNext: "다음 문제",
+          msQuizFinish: "점수 보기",
+          msQuizCorrectHead: "정답입니다!",
+          msQuizWrongHead: "아쉬워요!",
+          msQuizScoreLabel: "내 점수",
+          msQuizMsgGreat: "만점! 소아마비 퇴치의 핵심 사실을 잘 알고 있네요.",
+          msQuizMsgGood: "잘했어요 — 3문항 중 {s}문항을 맞혔습니다.",
+          msQuizMsgAgain: "괜찮아요 — 해설을 되새기고 사실을 나눠 주세요.",
+          msQuizShareTitle: "사실 한 가지 나누기",
+          msQuizShareHint: "이 메시지를 복사해 한 사람에게 보내 보세요. +15 PoI는 하루 한 번 적립됩니다.",
+          msQuizCopy: "공유 메시지 복사",
+          msQuizCopied: "복사됨! 한 사람에게 전해 주세요. +15 PoI 적립.",
+          msQuizCopiedAlready: "복사됨! 오늘의 +15 PoI는 이미 적립했습니다 — 이제 보내기만 하면 됩니다.",
+          msQuizCopyFail: "자동 복사가 되지 않았습니다 — 위 글을 길게 눌러 복사해 주세요.",
+          msQuizRetry: "다시 풀기 (문제 순서 순환)",
+          msRoadEyebrow: "Phase 2 · 미션 로드맵",
+          msRoadTitle: "곧 출시할 7개 미션",
+          msRoadSub: "로타리 초점 분야 태그를 붙인 계획 단계의 아이디어입니다. 지금은 작동하지 않으며, Phase 2에서 각 미션을 어떻게 검증할지 미리 보여 줍니다.",
+          msRoadPill: "Phase 2 · Planned",
+          msToastPts: "+{n} PoI",
           toastPledged: "오늘의 서약이 완료되었습니다.",
           toastBadge: "배지 획득: {name}",
           toastDonorOn: "'공식 기부 참여' 배지(자기 기록)가 추가되었습니다.",
@@ -2037,6 +2870,13 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
         donorSelf: lsGet(K.donor) === "1",
         demoPioneer: lsGet(K.pioneer) === "1",
         piUser: "",
+        msPoints: 0,
+        msBadges: [],
+        msCheckins: [],
+        msWalk: { date: "", today: 0, total: 0, tier: 0, goalHit: false },
+        msQuiz: { rounds: 0, done: false, shareDate: "" },
+        msRun: null,
+        msCopyNote: "",
         factIndex: 0,
         shareStyle: "post",
         quiz: { index: 0, selected: -1, answered: false, score: 0, finished: false }
@@ -2530,8 +3370,514 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
         renderBadges();
       }
 
+      /* ---------------- MISSIONS ---------------- */
+      var MS_BADGES = [
+        { id: "pioneer", name: "Pioneer", desc: { en: "Earn PoI from your first live mission.", ko: "첫 Live 미션에서 PoI를 적립합니다." } },
+        { id: "serviceStar", name: "Service Star", desc: { en: "Complete a Service QR Check-In.", ko: "봉사 QR 체크인을 완료합니다." } },
+        { id: "walker", name: "Walker", desc: { en: "Log 10,000 steps toward the relay.", ko: "릴레이 누적 10,000보를 기록합니다." } },
+        { id: "advocate", name: "Advocate", desc: { en: "Finish the 30-Sec quiz and share one message.", ko: "30초 퀴즈를 풀고 메시지 한 건을 공유합니다." } }
+      ];
+
+      var MS_QUIZ = [
+        {
+          q: { en: "Where do real donations go through this campaign?", ko: "이 캠페인의 실제 기부금은 어디로 전달될까요?" },
+          opts: {
+            en: ["This app's Pi wallet", "A personal bank account", "Rotary's official page: rotary.org/en/donate", "Any link shared on social media"],
+            ko: ["이 앱의 Pi 지갑", "개인 은행 계좌", "로타리 공식 페이지: rotary.org/en/donate", "SNS에서 공유된 아무 링크"]
+          },
+          a: 2,
+          exp: {
+            en: "This app never collects Pi or money. Gifts go only to Rotary's official donation page, and no one should ever ask for your wallet or seed phrase.",
+            ko: "이 앱은 Pi나 돈을 결코 모으지 않습니다. 기부는 로타리 공식 기부 페이지에서만 받으며, 누구도 지갑 주소나 시드 문구를 요구해서는 안 됩니다."
+          }
+        },
+        {
+          q: { en: "Which global initiative leads the fight to end polio, with Rotary as a founding partner?", ko: "로타리가 창립 파트너로 참여해 소아마비 퇴치를 이끄는 글로벌 이니셔티브는 무엇일까요?" },
+          opts: {
+            en: ["World Economic Forum", "Global Polio Eradication Initiative (GPEI)", "Pi Core Team", "UNESCO"],
+            ko: ["세계경제포럼", "세계 소아마비 퇴치 이니셔티브(GPEI)", "Pi Core Team", "유네스코"]
+          },
+          a: 1,
+          exp: {
+            en: "GPEI brings together national governments, WHO, UNICEF, Rotary International, CDC, and the Bill & Melinda Gates Foundation. Rotary has been its largest private-sector supporter.",
+            ko: "GPEI는 각국 정부, WHO, 유니세프, 국제로타리, CDC, 빌 & 멀린다 게이츠 재단이 함께합니다. 로타리는 최대 민간 후원자입니다."
+          }
+        },
+        {
+          q: { en: "By how much have wild polio cases fallen worldwide since 1988?", ko: "1988년 이후 전 세계 야생 소아마비 발병은 얼마나 줄었을까요?" },
+          opts: {
+            en: ["About 50%", "About 10%", "They have risen", "More than 99%"],
+            ko: ["약 50%", "약 10%", "오히려 늘었다", "99% 이상"]
+          },
+          a: 3,
+          exp: {
+            en: "Wild polio cases have fallen by more than 99% since 1988 — from an estimated 350,000 cases a year in more than 125 countries to just a handful today.",
+            ko: "1988년 이후 야생 소아마비 발병은 99% 이상 줄었습니다. 125개국 이상에서 연간 약 35만 건이던 발병이 오늘날에는 손에 꼽을 정도입니다."
+          }
+        }
+      ];
+
+      var MS_SHARE = {
+        en: "Polio is closer to ending than ever: wild cases have fallen by more than 99% since 1988. I just took the 30-sec End Polio quiz in End Polio Action for Pi. Learn more, and donate only via Rotary's official page: https://www.rotary.org/en/donate #EndPolioNow (Unofficial community awareness campaign.)",
+        ko: "소아마비는 퇴치에 그 어느 때보다 가까워졌어요. 1988년 이후 야생 바이러스 발병이 99% 이상 줄었습니다. 'End Polio Action for Pi'에서 30초 퀴즈를 풀었어요. 더 알아보기·기부는 로타리 공식 페이지에서만: https://www.rotary.org/en/donate #EndPolioNow #소아마비퇴치 (비공식 민간 인식 캠페인)"
+      };
+
+      var MS_PHASE2 = [
+        { n: "04", icon: "recycle", title: { en: "Snap & Sort", ko: "Snap & Sort" },
+          focus: { en: "Environment", ko: "환경" },
+          desc: { en: "Recycle or plog: snap a before-and-after photo and let AI-assisted checks confirm the item and its sort category.", ko: "재활용·플로깅: 전·후 사진을 남기면 AI 보조 확인으로 품목과 분리배출 구분을 검증합니다." } },
+        { n: "05", icon: "drop", title: { en: "Drop Saver", ko: "Drop Saver" },
+          focus: { en: "Water, sanitation & hygiene", ko: "물·위생" },
+          desc: { en: "A 10-second daily challenge to cut water and electricity use — log a meter reading and keep a saving streak.", ko: "물·전기 사용을 아끼는 10초 생활 절약 챌린지 — 계량기 수치를 기록하고 절약 습관을 이어갑니다." } },
+        { n: "06", icon: "pin", title: { en: "Local Pi Boost", ko: "Local Pi Boost" },
+          focus: { en: "Community economic development", ko: "지역 경제 개발" },
+          desc: { en: "Visit a neighborhood good shop listed on the Map of Pi and check in to support local business.", ko: "Map of Pi에 등록된 지역 착한 가게를 방문해 체크인하고 동네 상권을 응원합니다." } },
+        { n: "07", icon: "book", title: { en: "10-Min Skill Relay", ko: "10-Min Skill Relay" },
+          focus: { en: "Basic education & literacy", ko: "기초 교육·문해" },
+          desc: { en: "Young people and seniors teach each other one skill for 10 minutes; both sides confirm the handoff.", ko: "청소년과 어르신이 10분 동안 서로에게 기술을 가르치고 배우며 양방향으로 확인합니다." } },
+        { n: "08", icon: "pulse", title: { en: "Healthy Pioneer", ko: "Healthy Pioneer" },
+          focus: { en: "Disease prevention & treatment", ko: "질병 예방·치료" },
+          desc: { en: "Record a blood donation, health check-up, or vaccination. Personal details are auto-masked before anything is saved.", ko: "헌혈·건강검진·예방접종을 기록합니다. 개인정보는 저장 전에 자동으로 가려집니다." } },
+        { n: "09", icon: "bowl", title: { en: "Zero Waste Table", ko: "Zero Waste Table" },
+          focus: { en: "Maternal & child health", ko: "모성·아동 보건" },
+          desc: { en: "A clean-plate challenge and food-bank sharing: photograph an empty plate or a donation to support family nutrition.", ko: "잔반 제로 챌린지와 푸드뱅크 나눔: 빈 접시나 기부 인증을 남겨 가정의 건강한 식탁을 돕습니다." } },
+        { n: "10", icon: "sprout", title: { en: "Grow Together", ko: "Grow Together" },
+          focus: { en: "Environment", ko: "환경" },
+          desc: { en: "Grow a houseplant or plant a tree and post growth photos at weeks 1, 4, and 8.", ko: "반려식물을 키우거나 나무를 심고 1·4·8주차 성장 사진을 남깁니다." } }
+      ];
+
+      function msParse(raw, fallback) {
+        try {
+          var v = JSON.parse(raw);
+          return v == null ? fallback : v;
+        } catch (e) { return fallback; }
+      }
+
+      function msBadgeById(id) {
+        for (var i = 0; i < MS_BADGES.length; i++) if (MS_BADGES[i].id === id) return MS_BADGES[i];
+        return null;
+      }
+
+      function msHasBadge(id) { return state.msBadges.indexOf(id) !== -1; }
+
+      function msGrantBadge(id, newly) {
+        if (state.msBadges.indexOf(id) !== -1) return false;
+        state.msBadges.push(id);
+        lsSet(K.msBadges, JSON.stringify(state.msBadges));
+        if (newly) newly.push(id);
+        return true;
+      }
+
+      function msAward(pts) {
+        if (pts > 0) {
+          state.msPoints += pts;
+          lsSet(K.msPoints, String(state.msPoints));
+        }
+        var newly = [];
+        msGrantBadge("pioneer", newly);
+        return newly;
+      }
+
+      function msToastAward(base, newly) {
+        var msg = base || "";
+        if (newly && newly.length) {
+          var names = [];
+          for (var i = 0; i < newly.length; i++) {
+            var b = msBadgeById(newly[i]);
+            names.push(b ? b.name : newly[i]);
+          }
+          var badgeMsg = F("toastBadge", { name: names.join(", ") });
+          msg = msg ? (msg + " · " + badgeMsg) : badgeMsg;
+        }
+        if (msg) toast(msg);
+      }
+
+      function msLoadState() {
+        state.msPoints = Math.max(0, parseInt(lsGet(K.msPoints) || "0", 10) || 0);
+        var rawBadges = msParse(lsGet(K.msBadges), []);
+        state.msBadges = [];
+        if (Array.isArray(rawBadges)) {
+          rawBadges.forEach(function (id) {
+            if (typeof id === "string" && msBadgeById(id) && state.msBadges.indexOf(id) === -1) state.msBadges.push(id);
+          });
+        }
+        var rawQr = msParse(lsGet(K.msQr), []);
+        state.msCheckins = [];
+        if (Array.isArray(rawQr)) {
+          rawQr.forEach(function (c) {
+            if (c && typeof c.code === "string" && state.msCheckins.length < 20) state.msCheckins.push(c);
+          });
+        }
+        var w = msParse(lsGet(K.msWalk), {}) || {};
+        state.msWalk = {
+          date: typeof w.date === "string" ? w.date : "",
+          today: Math.max(0, parseInt(w.today, 10) || 0),
+          total: Math.max(0, parseInt(w.total, 10) || 0),
+          tier: Math.max(0, Math.min(2, parseInt(w.tier, 10) || 0)),
+          goalHit: !!w.goalHit
+        };
+        var q = msParse(lsGet(K.msQuiz), {}) || {};
+        state.msQuiz = {
+          rounds: Math.max(0, parseInt(q.rounds, 10) || 0),
+          done: !!q.done,
+          shareDate: typeof q.shareDate === "string" ? q.shareDate : ""
+        };
+      }
+
+      function msSetErr(id, msg) {
+        var el = $(id);
+        if (!el) return;
+        el.textContent = msg;
+        el.hidden = !msg;
+      }
+
+      function msFormatAt(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        return dateStr(d) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+      }
+
+      /* ----- Live 1: Service QR Check-In ----- */
+      function msQrCheckin(raw) {
+        var code = String(raw || "").trim().toUpperCase();
+        if (!code) { msSetErr("msQrErr", T("msQrErrEmpty")); return; }
+        if (!/^[A-Z0-9-]{4,20}$/.test(code)) { msSetErr("msQrErr", T("msQrErrBad")); return; }
+        var dup = false;
+        for (var i = 0; i < state.msCheckins.length; i++) if (state.msCheckins[i].code === code) dup = true;
+        if (dup) { msSetErr("msQrErr", T("msQrErrUsed")); return; }
+        msSetErr("msQrErr", "");
+        var now = new Date();
+        state.msCheckins.unshift({ code: code, at: now.toISOString(), min: 60, demo: true });
+        if (state.msCheckins.length > 20) state.msCheckins.length = 20;
+        lsSet(K.msQr, JSON.stringify(state.msCheckins));
+        var newly = msAward(30);
+        msGrantBadge("serviceStar", newly);
+        $("msQrCode").value = "";
+        renderMissions();
+        msToastAward(F("msToastPts", { n: 30 }), newly);
+      }
+
+      function msQrDemo() {
+        var code;
+        do {
+          code = "DEMO-" + String(Math.floor(1000 + Math.random() * 9000));
+        } while (state.msCheckins.some(function (c) { return c.code === code; }));
+        msQrCheckin(code);
+      }
+
+      /* ----- Live 2: Walk for Polio ----- */
+      function msWalkPtsForTier(tier) { return tier === 2 ? 40 : (tier === 1 ? 20 : 0); }
+
+      function msWalkPersist() {
+        lsSet(K.msWalk, JSON.stringify(state.msWalk));
+      }
+
+      function msWalkSyncDay() {
+        var t = todayStr();
+        if (state.msWalk.date !== t) {
+          state.msWalk.date = t;
+          state.msWalk.today = 0;
+          state.msWalk.tier = 0;
+          msWalkPersist();
+        }
+      }
+
+      function msWalkSetToday(next) {
+        msWalkSyncDay();
+        next = Math.floor(Number(next));
+        if (!isFinite(next) || next < 0 || next > 100000) { msSetErr("msWalkErr", T("msWalkErr")); return false; }
+        msSetErr("msWalkErr", "");
+        var w = state.msWalk;
+        var delta = next - w.today;
+        if (delta !== 0) {
+          w.today = next;
+          w.total = Math.max(0, w.total + delta);
+        }
+        var newTier = w.today >= 10000 ? 2 : (w.today >= 5000 ? 1 : 0);
+        var newly = [];
+        var msg = "";
+        if (newTier > w.tier) {
+          var gained = msWalkPtsForTier(newTier) - msWalkPtsForTier(w.tier);
+          w.tier = newTier;
+          if (newTier >= 2) w.goalHit = true;
+          newly = msAward(gained);
+          msg = newTier === 2 ? T("msWalkAward40") : T("msWalkAward20");
+        }
+        if (w.total >= 10000 && msGrantBadge("walker", newly) && !msg) {
+          msg = F("msWalkSaved", { n: fmtNum(w.today) });
+        }
+        if (!msg && delta !== 0) msg = F("msWalkSaved", { n: fmtNum(w.today) });
+        msWalkPersist();
+        renderMissions();
+        if (msg) msToastAward(msg, newly);
+        return true;
+      }
+
+      function msWalkAdd(delta) {
+        msWalkSyncDay();
+        msWalkSetToday(Math.min(100000, state.msWalk.today + delta));
+      }
+
+      function msWalkSaveClick() {
+        var el = $("msStepsInput");
+        var raw = el.value.trim();
+        if (raw === "") { msSetErr("msWalkErr", T("msWalkErr")); return; }
+        if (msWalkSetToday(raw)) el.value = "";
+      }
+
+      /* ----- Live 3: 30-Sec Polio Quiz & Share ----- */
+      function msQuizPersist() {
+        lsSet(K.msQuiz, JSON.stringify({ rounds: state.msQuiz.rounds, done: state.msQuiz.done, shareDate: state.msQuiz.shareDate }));
+      }
+
+      function msQuizNewRun() {
+        var off = state.msQuiz.rounds % MS_QUIZ.length;
+        var order = [];
+        for (var i = 0; i < MS_QUIZ.length; i++) order.push((off + i) % MS_QUIZ.length);
+        state.msRun = { order: order, index: 0, selected: -1, answered: false, score: 0, finished: false };
+        state.msCopyNote = "";
+      }
+
+      function msQuizSelect(i) {
+        var run = state.msRun;
+        if (!run || run.answered || run.finished) return;
+        run.selected = i;
+        run.answered = true;
+        if (i === MS_QUIZ[run.order[run.index]].a) run.score += 1;
+        renderMissions();
+      }
+
+      function msQuizNext() {
+        var run = state.msRun;
+        if (!run || !run.answered || run.finished) return;
+        if (run.index < MS_QUIZ.length - 1) {
+          run.index += 1;
+          run.selected = -1;
+          run.answered = false;
+          renderMissions();
+          return;
+        }
+        run.finished = true;
+        state.msQuiz.rounds += 1;
+        msQuizPersist();
+        renderMissions();
+      }
+
+      function msCopyFallback(text) {
+        try {
+          var ta = $("msQuizShareText");
+          ta.focus();
+          ta.select();
+          if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand("copy");
+          if (ta.blur) ta.blur();
+          return !!ok;
+        } catch (e) { return false; }
+      }
+
+      function msCopyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return msCopyFallback(text); });
+        }
+        return Promise.resolve(msCopyFallback(text));
+      }
+
+      function msQuizCopy() {
+        var text = MS_SHARE[state.lang];
+        $("msQuizShareText").value = text;
+        msCopyText(text).then(function (ok) {
+          if (!ok) {
+            state.msCopyNote = T("msQuizCopyFail");
+            $("msQuizCopyNote").textContent = state.msCopyNote;
+            toast(T("msQuizCopyFail"));
+            return;
+          }
+          var newly = [];
+          var msg;
+          if (state.msQuiz.shareDate !== todayStr()) {
+            state.msQuiz.shareDate = todayStr();
+            state.msQuiz.done = true;
+            msQuizPersist();
+            newly = msAward(15);
+            msGrantBadge("advocate", newly);
+            state.msCopyNote = T("msQuizCopied");
+            msg = F("msToastPts", { n: 15 });
+          } else {
+            state.msQuiz.done = true;
+            msQuizPersist();
+            state.msCopyNote = T("msQuizCopiedAlready");
+            msg = T("msQuizCopiedAlready");
+          }
+          renderMissions();
+          msToastAward(msg, newly);
+        });
+      }
+
+      /* ----- Phase 2 roadmap ----- */
+      function msIcon(kind) {
+        var inner = "";
+        if (kind === "recycle") inner = '<path d="M7 19H4l3-5"></path><path d="M4 14l3-5 3 5"></path><path d="M13 5l2 3-4 2"></path><path d="M15 8l4 2v5"></path><path d="M19 15l-4 4-3-2"></path><path d="M12 19H8"></path>';
+        else if (kind === "drop") inner = '<path d="M12 3c3.2 4.2 6 7.2 6 11a6 6 0 0 1-12 0c0-3.8 2.8-6.8 6-11z"></path><path d="M9.5 14.5a2.8 2.8 0 0 0 2.5 2.5"></path>';
+        else if (kind === "pin") inner = '<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle>';
+        else if (kind === "book") inner = '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"></path>';
+        else if (kind === "pulse") inner = '<path d="M12 20c-7-4.5-9-8-9-11a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3-2 6.5-9 11z"></path><path d="M7 12h2.6l1.4-3 2 5 1.4-2H17"></path>';
+        else if (kind === "bowl") inner = '<path d="M4 12h16a8 8 0 0 1-16 0z"></path><path d="M8 20h8"></path><path d="M12 12c0-4 2-7 6-8-1 4-3 7-6 8z"></path>';
+        else if (kind === "sprout") inner = '<path d="M12 21v-8"></path><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z"></path><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"></path>';
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+      }
+
+      function msRenderRoad() {
+        var wrap = $("msRoad");
+        wrap.textContent = "";
+        MS_PHASE2.forEach(function (m) {
+          var card = document.createElement("article");
+          card.className = "ms-road-card";
+          var top = document.createElement("div");
+          top.className = "ms-road-top";
+          var ic = document.createElement("span");
+          ic.className = "ms-road-icon";
+          ic.innerHTML = msIcon(m.icon);
+          var num = document.createElement("span");
+          num.className = "ms-num";
+          num.textContent = m.n;
+          var pill = document.createElement("span");
+          pill.className = "ms-pill planned";
+          pill.textContent = T("msRoadPill");
+          top.appendChild(ic);
+          top.appendChild(num);
+          top.appendChild(pill);
+          var h = document.createElement("h3");
+          h.textContent = m.title[state.lang];
+          var f = document.createElement("span");
+          f.className = "ms-focus";
+          f.textContent = m.focus[state.lang];
+          var p = document.createElement("p");
+          p.textContent = m.desc[state.lang];
+          card.appendChild(top);
+          card.appendChild(h);
+          card.appendChild(f);
+          card.appendChild(p);
+          wrap.appendChild(card);
+        });
+      }
+
+      /* ----- render ----- */
+      function msRenderQuizMission() {
+        var run = state.msRun;
+        $("msQuizShareText").value = MS_SHARE[state.lang];
+        if (run.finished) {
+          $("msQuizPlay").hidden = true;
+          $("msQuizDone").hidden = false;
+          $("msQuizScore").textContent = run.score + " / 3";
+          $("msQuizMsg").textContent = run.score === 3 ? T("msQuizMsgGreat") : (run.score >= 2 ? F("msQuizMsgGood", { s: run.score }) : T("msQuizMsgAgain"));
+          $("msQuizCopyNote").textContent = state.msCopyNote || "";
+          return;
+        }
+        $("msQuizPlay").hidden = false;
+        $("msQuizDone").hidden = true;
+        var item = MS_QUIZ[run.order[run.index]];
+        $("msQuizProgress").textContent = F("msQuizQProgress", { i: run.index + 1 });
+        var segs = $("msQuizSegs").children;
+        for (var s = 0; s < segs.length; s++) {
+          segs[s].className = "seg" + (s < run.index ? " done" : (s === run.index ? " cur" : ""));
+        }
+        $("msQuizQ").textContent = item.q[state.lang];
+        var wrap = $("msQuizOpts");
+        wrap.textContent = "";
+        var letters = ["A", "B", "C", "D"];
+        item.opts[state.lang].forEach(function (text, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "opt";
+          b.disabled = run.answered;
+          var lt = document.createElement("span");
+          lt.className = "letter";
+          lt.setAttribute("aria-hidden", "true");
+          lt.textContent = letters[i];
+          var tx = document.createElement("span");
+          tx.textContent = text;
+          b.appendChild(lt);
+          b.appendChild(tx);
+          if (run.answered) {
+            if (i === item.a) b.classList.add("correct");
+            else if (i === run.selected) b.classList.add("wrong");
+            else b.classList.add("dim");
+          }
+          b.addEventListener("click", function () { msQuizSelect(i); });
+          wrap.appendChild(b);
+        });
+        var fb = $("msQuizFeedback");
+        var next = $("msQuizNext");
+        if (run.answered) {
+          var ok = run.selected === item.a;
+          fb.hidden = false;
+          fb.className = "feedback " + (ok ? "good" : "bad");
+          $("msQuizFbHead").textContent = ok ? T("msQuizCorrectHead") : T("msQuizWrongHead");
+          $("msQuizFbExp").textContent = item.exp[state.lang];
+          next.hidden = false;
+          $("msQuizNextLabel").textContent = run.index === MS_QUIZ.length - 1 ? T("msQuizFinish") : T("msQuizNext");
+        } else {
+          fb.hidden = true;
+          next.hidden = true;
+        }
+      }
+
+      function renderMissions() {
+        msWalkSyncDay();
+
+        var doneCount = (state.msCheckins.length ? 1 : 0) + (state.msWalk.goalHit ? 1 : 0) + (state.msQuiz.done ? 1 : 0);
+        $("msPoints").textContent = fmtNum(state.msPoints);
+        $("msDone").textContent = doneCount + " / 3";
+        $("msBadgeCount").textContent = state.msBadges.length + " / " + MS_BADGES.length;
+
+        var row = $("msBadgeRow");
+        row.textContent = "";
+        MS_BADGES.forEach(function (b) {
+          var earned = msHasBadge(b.id);
+          var chip = document.createElement("span");
+          chip.className = "ms-bchip" + (earned ? " earned" : "");
+          chip.textContent = (earned ? "✓ " : "") + b.name;
+          chip.setAttribute("title", b.desc[state.lang]);
+          row.appendChild(chip);
+        });
+
+        // QR check-in
+        var codeInput = $("msQrCode");
+        codeInput.setAttribute("placeholder", T("msQrPlaceholder"));
+        codeInput.setAttribute("aria-label", T("msQrPlaceholder"));
+        var qs = $("msQrStatus");
+        if (state.msCheckins.length) {
+          var lc = state.msCheckins[0];
+          qs.textContent = F("msQrDone", { code: lc.code, time: msFormatAt(lc.at) }) + " · " + F("msQrCount", { n: state.msCheckins.length });
+        } else {
+          qs.textContent = "";
+        }
+
+        // Walk for Polio
+        var w = state.msWalk;
+        var stepsInput = $("msStepsInput");
+        stepsInput.setAttribute("placeholder", T("msWalkPlaceholder"));
+        stepsInput.setAttribute("aria-label", T("msWalkPlaceholder"));
+        $("msWalkTodayVal").textContent = F("msWalkTodayVal", { n: fmtNum(w.today) });
+        var pct = Math.min(100, w.today / 10000 * 100);
+        $("msWalkFill").style.width = pct + "%";
+        $("msWalkBar").setAttribute("aria-valuenow", String(Math.round(pct)));
+        var rpct = Math.min(100, w.total / 100000 * 100);
+        $("msRelayPct").textContent = (Math.round(rpct * 10) / 10) + "%";
+        $("msRelayFill").style.width = rpct + "%";
+        $("msWalkRelayNote").textContent = F("msWalkRelayNote", { n: fmtNum(w.total) });
+        var todayPts = msWalkPtsForTier(w.tier);
+        $("msWalkStatus").textContent = w.today > 0 ? F("msWalkTodayNote", { n: fmtNum(w.today), pts: todayPts }) : "";
+
+        // Quiz & share
+        msRenderQuizMission();
+
+        // Roadmap
+        msRenderRoad();
+      }
+
       /* ---------------- TABS ---------------- */
-      var TABS = ["home", "action", "stories", "badge"];
+      var TABS = ["home", "missions", "action", "stories", "badge"];
 
       function showTab(name) {
         if (TABS.indexOf(name) === -1) name = "home";
@@ -2557,6 +3903,7 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
         renderDonate();
         renderStories();
         renderBadges();
+        renderMissions();
         $("dateLine").textContent = dateLabel();
       }
 
@@ -2595,6 +3942,22 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
       $("piConnectBtn").addEventListener("click", piConnect);
       $("demoToggle").addEventListener("click", toggleDemoPioneer);
 
+      /* missions events */
+      $("msQrSubmit").addEventListener("click", function () { msQrCheckin($("msQrCode").value); });
+      $("msQrCode").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); msQrCheckin($("msQrCode").value); }
+      });
+      $("msQrDemo").addEventListener("click", msQrDemo);
+      $("msStepsSave").addEventListener("click", msWalkSaveClick);
+      $("msStepsInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); msWalkSaveClick(); }
+      });
+      $("msStep1k").addEventListener("click", function () { msWalkAdd(1000); });
+      $("msStep5k").addEventListener("click", function () { msWalkAdd(5000); });
+      $("msQuizNext").addEventListener("click", msQuizNext);
+      $("msQuizRetry").addEventListener("click", function () { msQuizNewRun(); renderMissions(); });
+      $("msQuizCopy").addEventListener("click", msQuizCopy);
+
       /* ---------------- init ---------------- */
       // Initialize the Pi SDK once, before any Pi SDK call.
       // Production (Mainnet): sandbox: false. Staging (Testnet): open with ?sandbox=1.
@@ -2607,6 +3970,8 @@ const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
         } catch (e) { /* plain browser / PiNet visitor without Pi SDK: continue */ }
       }
       applyStaticLang();
+      msLoadState();
+      msQuizNewRun();
       renderAll();
       showTab(ssGet("ep_tab") || "home");
     })();

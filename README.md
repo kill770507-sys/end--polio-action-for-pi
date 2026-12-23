@@ -1,6 +1,6 @@
 # End Polio Action for Pi
 
-**End Polio Action for Pi** is an independent, unofficial educational and awareness web app created by **Moran Sejin Hwang (Jessica)**, Rotary Club of Jeju Tammora, District 3662, South Korea, for the **Pi Next Hackathon**.
+**End Polio Action for Pi** is an independent, unofficial educational and awareness web app created by **Moran Sejin Hwang (Jessica)**, Jeju Tammora Women Rotary Club, District 3662, South Korea, for the **Pi Next Hackathon**.
 
 - Live app: https://kill770507-sys.github.io/end--polio-action-for-pi/
 - Privacy Policy: https://kill770507-sys.github.io/end--polio-action-for-pi/privacy.html
