@@ -290,7 +290,7 @@
     <article class="sheet">
       <p class="eyebrow">End Polio Action for Pi</p>
       <h1>Privacy Policy — End Polio Action for Pi</h1>
-      <p class="updated">Last updated: December 20, 2026</p>
+      <p class="updated">Last updated: December 24, 2026</p>
       <hr class="rule" />
 
       <section>
@@ -307,6 +307,7 @@
           <li>your current pledge streak;</li>
           <li>your best quiz score;</li>
           <li>the badges you have earned;</li>
+          <li>your mission points (Proof-of-Impact), mission badges, mission quiz progress, service QR check-ins, and step-relay totals;</li>
           <li>a self-recorded &quot;Official Supporter&quot; toggle (only if you switch it on); and</li>
           <li>a &quot;Demo Pioneer Sign-In&quot; preview toggle (only if you switch it on).</li>
         </ul>
@@ -320,7 +321,7 @@
 
       <section>
         <h2>PI SIGN-IN</h2>
-        <p>Inside Pi Browser, you may choose to sign in with your Pi account using Pi Sign-in (Pi.authenticate). We request only the &quot;username&quot; scope. When you sign in, Pi returns your app-specific user ID (uid), your Pi username, and an access token. The access token is sent to our server solely to confirm your identity with the Pi Platform API (GET <a href="https://api.minepi.com/v2/me" target="_blank" rel="noopener noreferrer">https://api.minepi.com/v2/me</a>); we do not store the token. If you sign in, we may store your uid and username together with your pledge, quiz, and badge progress so your progress can follow your Pi account. Signing in is optional; every feature except the Pi Pioneer badge works without it.</p>
+        <p>Inside Pi Browser, you may choose to sign in with your Pi account using Pi Sign-in (Pi.authenticate). We request only the &quot;username&quot; scope. When you sign in, Pi returns your app-specific user ID (uid), your Pi username, and an access token. The app may send the access token to its <code>/api/verify-pi</code> endpoint solely to confirm your identity with the Pi Platform API (GET <a href="https://api.minepi.com/v2/me" target="_blank" rel="noopener noreferrer">https://api.minepi.com/v2/me</a>); the access token is never stored. The app is published as static files, and on the current GitHub Pages hosting there is no server endpoint, so this verification step does not succeed there. In every case, your sign-in name and your progress stay only in your own browser's local storage on your device — we do not store your uid or username on a server, and your progress is not synced to a Pi account. Signing in is optional; every feature except the Pi Pioneer badge works without it.</p>
       </section>
 
       <section>
@@ -340,7 +341,7 @@
 
       <section>
         <h2>YOUR CHOICES</h2>
-        <p>You can clear your local data at any time by clearing site data for this app in your browser settings. If you have signed in and want the record linked to your Pi username deleted, email us and we will delete it.</p>
+        <p>You can clear your local data at any time by clearing site data for this app in your browser settings. Because we do not keep any server-side record of your sign-in or progress, clearing site data removes everything, and there is no separate account record for us to delete. You can still email us with any questions.</p>
       </section>
 
       <section>
